@@ -1,1 +1,7 @@
+branch=$(git symbolic-ref --short HEAD 2>/dev/null || true)
+if [ "$branch" = "main" ] || [ "$branch" = "develop" ]; then
+  echo "main 또는 develop 브랜치에는 직접 커밋할 수 없습니다. 이슈 브랜치에서 작업해 주세요."
+  exit 1
+fi
+
 pnpm exec lint-staged
