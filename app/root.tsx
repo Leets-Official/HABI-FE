@@ -56,7 +56,9 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
         {notFound ? "페이지를 찾을 수 없어요" : "문제가 생겼어요"}
       </h1>
       <p className="mt-2 text-muted-foreground">
-        {notFound ? "주소를 다시 확인해 주세요." : "잠시 후 다시 시도해 주세요."}
+        {notFound
+          ? "주소를 다시 확인해 주세요."
+          : "잠시 후 다시 시도해 주세요."}
       </p>
       {stack && (
         <pre className="mt-4 overflow-x-auto text-xs">
