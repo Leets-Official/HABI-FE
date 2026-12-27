@@ -22,8 +22,8 @@ body:
     id: branch
     attributes:
       label: 브랜치 설명
-      description: 영문, 숫자, -, _ 만 사용합니다. feat와 F01-result를 입력하면 feat/F01-result가 됩니다.
-      placeholder: F01-result
+      description: 한글, 영문, 숫자, -, _ 만 사용하고 띄어쓰기는 -로 바뀝니다. feat와 F01 결과 화면을 입력하면 feat/F01-결과-화면이 됩니다.
+      placeholder: F01 결과 화면
     validations:
       required: true
   - type: textarea
