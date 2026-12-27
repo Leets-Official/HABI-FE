@@ -1,0 +1,111 @@
+# Coding Convention
+
+## 1. 네이밍 규칙
+
+| 대상              | 규칙               | 예시                         |
+| ----------------- | ------------------ | ---------------------------- |
+| 변수, 함수        | `camelCase`        | `birthDate`, `formatDate`    |
+| 컴포넌트, 타입    | `PascalCase`       | `BirthInput`, `BattleResult` |
+| 상수              | `UPPER_SNAKE_CASE` | `MAX_MEMBER_COUNT`           |
+| 파일, 폴더        | `kebab-case`       | `birth-input.tsx`            |
+| 훅                | `use`로 시작       | `useBirthForm`               |
+| 이벤트 핸들러     | `handle`로 시작    | `handleSubmit`               |
+| 참, 거짓을 담는 값 | `is`, `has`로 시작 | `isLoading`, `hasError`      |
+
+이름만 보고 내용을 알 수 있게 짓습니다.
+
+```ts
+// 지양
+const data = [];
+
+// 권장
+const teamMembers = [];
+```
+
+## 2. 컴포넌트
+
+- `function` 선언으로 작성합니다.
+- 컴포넌트 안에 다른 컴포넌트를 정의하지 않습니다.
+- 다른 상태로 계산할 수 있는 값은 상태로 만들지 않습니다.
+
+```tsx
+// 지양
+const [isFull, setIsFull] = useState(false);
+useEffect(() => setIsFull(members.length >= MAX_MEMBER_COUNT), [members]);
+
+// 권장
+const isFull = members.length >= MAX_MEMBER_COUNT;
+```
+
+조건이 겹치면 먼저 반환해서 중첩을 줄입니다.
+
+```tsx
+if (isPending) return <Loading />;
+if (isError) return <ErrorMessage />;
+
+return <ResultCard result={data} />;
+```
+
+## 3. 스타일
+
+- 색상 코드를 직접 쓰지 않고 `app/app.css`의 토큰을 씁니다.
+- 조건에 따라 바뀌는 클래스는 `cn`으로 합칩니다.
+- 모양이 여러 가지인 컴포넌트는 `cva`로 나눕니다.
+
+```tsx
+// 지양
+<p className="text-[#737373]">안내 문구</p>
+
+// 권장
+<p className="text-muted-foreground">안내 문구</p>
+```
+
+필요한 shadcn/ui 컴포넌트가 `app/components/ui`에 없을 때만 명령어로 추가합니다. 추가한 파일은 함께 커밋합니다.
+
+```bash
+pnpm exec shadcn add dialog
+```
+
+## 4. 접근성
+
+- 누르는 요소는 `div`가 아닌 `button`이나 `Link`로 만듭니다.
+- 의미가 있는 이미지에는 `alt`를 적고, 장식용 이미지는 `alt=""`로 둡니다.
+- 아이콘만 있는 버튼에는 `aria-label`을 넣습니다.
+- 입력창에는 `label`을 연결합니다.
+
+## 5. 주석
+
+코드가 하는 일보다 **그렇게 작성한 이유**를 적습니다.
+
+```ts
+// 지양: 코드를 그대로 설명
+// staleTime을 1분으로 설정
+staleTime: 60 * 1000,
+
+// 권장: 이유를 설명
+// SSR 직후 브라우저에서 같은 요청을 바로 반복하지 않게 한다.
+staleTime: 60 * 1000,
+```
+
+## 6. 로그와 개인정보
+
+- 개발 중 쓴 `console.log`는 커밋 전에 지웁니다.
+- 오류를 남겨야 할 때만 `console.error`를 씁니다.
+- 생일, 이름, 계정 정보와 API 응답은 로그로 남기지 않습니다.
+- 테스트와 가상 데이터에 실제 사람의 정보를 넣지 않습니다.
+
+## 7. 테스트
+
+- 테스트 파일은 대상 파일 옆에 `파일명.test.ts`로 둡니다.
+- 내부 구현이 아니라 사용자에게 보이는 동작을 확인합니다.
+- 생일 입력 규칙처럼 틀리면 안 되는 로직부터 작성합니다.
+
+## 8. 코드 리뷰 체크리스트
+
+- [ ] 이슈의 작업 내용과 일치하는가
+- [ ] 폴더 위치와 import 방향이 맞는가
+- [ ] 이름만 보고 역할을 알 수 있는가
+- [ ] 로딩, 오류, 빈 화면을 처리했는가
+- [ ] 서버에서 실행되면 안 되는 코드가 없는가
+- [ ] 개인정보가 주소나 로그에 남지 않는가
+- [ ] 화면이 바뀌었다면 스크린샷이 있는가
