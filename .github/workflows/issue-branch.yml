@@ -17,7 +17,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: 브랜치 생성, 라벨과 담당자 설정
+      - name: 브랜치 생성, 제목과 라벨, 담당자 설정
         env:
           PYTHONUTF8: "1"
           GH_TOKEN: ${{ github.token }}
@@ -35,13 +35,15 @@ jobs:
           fi
 
           code=0
-          branch=$(python3 .github/scripts/issue_branch_name.py) || code=$?
+          info=$(python3 .github/scripts/issue_branch_name.py) || code=$?
           if [[ "$code" == 2 ]]; then
             echo "작업 양식으로 만든 이슈가 아니라 건너뜁니다."
             exit 0
           elif [[ "$code" != 0 ]]; then
             exit "$code"
           fi
+
+          { read -r branch; read -r title; read -r label; } <<< "$info"
 
           base=develop
           if [[ "$branch" == hotfix/* ]]; then
@@ -60,6 +62,5 @@ jobs:
           fi
 
           # 라벨이 없으면 만들고, 이미 있으면 그대로 쓴다.
-          label="${branch%%/*}"
           gh label create "$label" 2>/dev/null || true
-          gh issue edit "$ISSUE" --add-label "$label" --add-assignee "$AUTHOR"
+          gh issue edit "$ISSUE" --title "$title" --add-label "$label" --add-assignee "$AUTHOR"

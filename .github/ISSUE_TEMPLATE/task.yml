@@ -1,11 +1,11 @@
 name: 작업
 description: 이슈를 만들면 번호와 제목으로 작업 브랜치가 자동 생성됩니다. 예) feat/2-로그인-기능-구현
 body:
-  # '작업 유형' 라벨은 .github/scripts/issue_branch_name.py에서 읽습니다.
+  # '📂 작업 유형' 라벨은 .github/scripts/issue_branch_name.py에서 읽습니다.
   - type: dropdown
     id: type
     attributes:
-      label: 작업 유형
+      label: 📂 작업 유형
       description: hotfix는 main에서, 나머지는 develop에서 브랜치를 만듭니다.
       options:
         - feat
@@ -21,7 +21,15 @@ body:
   - type: textarea
     id: detail
     attributes:
-      label: 작업 내용
-      placeholder: 할 일과 완료 기준을 적어 주세요.
+      label: 📝 상세 내용
+      placeholder: 무엇을 왜 하는지 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: ✅ 체크리스트
+      value: |
+        - [ ] 
     validations:
       required: true
