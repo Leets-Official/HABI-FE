@@ -2,6 +2,8 @@
 # 이슈 본문(표준 입력)에서 브랜치 이름을 만들어 출력한다.
 # 종료 코드: 0 성공, 1 입력값 오류, 2 작업 양식으로 만든 이슈가 아님
 set -euo pipefail
+# 한글을 글자 단위로 처리한다.
+export LC_ALL=C.UTF-8
 
 body=$(tr -d '\r')
 
@@ -28,7 +30,7 @@ case "$type" in
 esac
 
 name=${name// /-}
-if [[ ! "$name" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]] || ((${#name} > 60)); then
+if [[ ! "$name" =~ ^[A-Za-z0-9가-힣][A-Za-z0-9가-힣_-]*$ ]] || ((${#name} > 60)); then
   exit 1
 fi
 
