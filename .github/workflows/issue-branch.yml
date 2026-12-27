@@ -2,19 +2,14 @@ name: 이슈 브랜치 생성
 
 on:
   issues:
-    # edited: 브랜치 설명을 잘못 적었을 때 이슈를 고치면 다시 시도한다.
-    types: [opened, edited]
+    types: [opened]
 
 permissions:
   contents: write
   issues: write
 
-concurrency:
-  group: issue-branch-${{ github.event.issue.number }}
-
 jobs:
   create-branch:
-    if: github.event.issue.state == 'open'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -22,42 +17,30 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: 브랜치 생성 후 이슈에 연결
+      - name: 브랜치 생성, 라벨과 담당자 설정
         env:
+          PYTHONUTF8: "1"
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           ISSUE: ${{ github.event.issue.number }}
+          TITLE: ${{ github.event.issue.title }}
           BODY: ${{ github.event.issue.body }}
-          SENDER: ${{ github.event.sender.login }}
+          AUTHOR: ${{ github.event.issue.user.login }}
         run: |
           # 공개 저장소이므로 쓰기 권한이 있는 사람의 이슈만 처리한다.
-          permission=$(gh api "repos/$GH_REPO/collaborators/$SENDER/permission" --jq .permission || true)
+          permission=$(gh api "repos/$GH_REPO/collaborators/$AUTHOR/permission" --jq .permission || true)
           if [[ "$permission" != "admin" && "$permission" != "write" ]]; then
             echo "쓰기 권한이 없는 사용자의 이슈라 건너뜁니다."
             exit 0
           fi
 
-          linked=$(gh issue develop --list "$ISSUE" --repo "$GH_REPO")
-          if [[ -n "$linked" ]]; then
-            echo "이미 연결된 브랜치가 있어 건너뜁니다."
-            exit 0
-          fi
-
           code=0
-          branch=$(printf '%s' "$BODY" | .github/scripts/issue-branch-name.sh) || code=$?
+          branch=$(python3 .github/scripts/issue_branch_name.py) || code=$?
           if [[ "$code" == 2 ]]; then
             echo "작업 양식으로 만든 이슈가 아니라 건너뜁니다."
             exit 0
           elif [[ "$code" != 0 ]]; then
-            gh issue comment "$ISSUE" --body "브랜치를 만들지 못했습니다. 브랜치 설명을 한글, 영문, 숫자, \`-\`, \`_\`로 60자 이내로 고치면 다시 시도합니다."
-            exit 1
-          fi
-
-          existing=$(gh api "repos/$GH_REPO/git/matching-refs/heads/$branch" \
-            --jq ".[] | select(.ref == \"refs/heads/$branch\") | .ref")
-          if [[ -n "$existing" ]]; then
-            gh issue comment "$ISSUE" --body "\`$branch\` 브랜치가 이미 있습니다. 브랜치 설명을 다른 이름으로 고치면 다시 시도합니다."
-            exit 1
+            exit "$code"
           fi
 
           base=develop
@@ -65,10 +48,18 @@ jobs:
             base=main
           fi
 
-          gh issue develop "$ISSUE" --repo "$GH_REPO" --base "$base" --name "$branch"
-
-          gh issue comment "$ISSUE" --body "\`$base\`에서 \`$branch\` 브랜치를 만들었습니다.
+          # 실패한 작업을 다시 실행했을 때 브랜치를 또 만들지 않는다.
+          linked=$(gh issue develop --list "$ISSUE" --repo "$GH_REPO")
+          if [[ -z "$linked" ]]; then
+            gh issue develop "$ISSUE" --repo "$GH_REPO" --base "$base" --name "$branch"
+            gh issue comment "$ISSUE" --body "\`$base\`에서 \`$branch\` 브랜치를 만들었습니다.
 
           \`\`\`bash
           git fetch origin && git switch $branch
           \`\`\`"
+          fi
+
+          # 라벨이 없으면 만들고, 이미 있으면 그대로 쓴다.
+          label="${branch%%/*}"
+          gh label create "$label" 2>/dev/null || true
+          gh issue edit "$ISSUE" --add-label "$label" --add-assignee "$AUTHOR"
