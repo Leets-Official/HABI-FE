@@ -1,3 +1,6 @@
+import { QueryClientProvider } from "@tanstack/react-query";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { useState } from "react";
 import {
   isRouteErrorResponse,
   Links,
@@ -6,6 +9,8 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
+
+import { createQueryClient } from "~/lib/query-client";
 
 import type { Route } from "./+types/root";
 import "./app.css";
@@ -29,7 +34,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  // 서버에서 사용자끼리 캐시를 공유하지 않도록 요청마다 새로 만든다.
+  const [queryClient] = useState(createQueryClient);
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <Outlet />
+      <ReactQueryDevtools />
+    </QueryClientProvider>
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
