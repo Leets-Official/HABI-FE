@@ -1,0 +1,30 @@
+# 의존성
+node_modules/
+.pnpm-store/
+
+# 빌드 결과
+build/
+dist/
+.react-router/
+.vercel/
+*.tsbuildinfo
+
+# 환경 변수
+.env
+.env.*
+!.env.example
+
+# 테스트 결과
+coverage/
+playwright-report/
+test-results/
+
+# 로그
+*.log
+
+# OS, 에디터
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
