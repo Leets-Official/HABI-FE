@@ -28,7 +28,7 @@ React Router 8 Framework Mode(SSR), React 19, TypeScript, Tailwind CSS 4로 만�
 - 생일, 이름, 계정 정보를 주소, 로그, 테스트 데이터에 넣지 않습니다.
 - 생일이 담긴 요청은 `loader`를 거치지 않고 브라우저에서 API로 바로 보냅니다.
 - 색상 코드 대신 `app/app.css`의 토큰을 씁니다.
-- `app/components/ui`는 shadcn CLI가 만든 코드이므로 필요한 경우가 아니면 고치지 않습니다.
+- `app/components`에서 파일 맨 위에 shadcn 원본이라고 적힌 파일은 필요한 경우가 아니면 고치지 않습니다.
 - `public/mockServiceWorker.js`는 MSW가 만든 파일이므로 고치지 않습니다.
 - API 명세서가 확정되기 전에는 주소와 응답을 추측해 실제 API에 연결하지 않고 가상 API를 씁니다.
 - 공개 저장소이므로 비밀 값, 서버 주소, 내부 일정을 커밋하지 않습니다.

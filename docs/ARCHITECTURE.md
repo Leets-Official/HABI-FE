@@ -20,9 +20,7 @@ app/
 │       ├── api.ts       # 요청 함수와 Query 훅
 │       ├── schema.ts    # Zod 스키마와 타입
 │       └── store.ts     # 화면 상태
-├── components/
-│   ├── ui/              # shadcn/ui 컴포넌트
-│   └── common/          # 바텀시트, 로딩·오류 안내 등 공통 컴포넌트
+├── components/          # 여러 기능이 함께 쓰는 컴포넌트 (shadcn/ui 포함)
 ├── hooks/               # 공통 훅
 ├── lib/                 # API 클라이언트, 유틸
 ├── mocks/               # MSW 가상 API
@@ -39,8 +37,7 @@ app/
 | ------------------- | -------------------------------------------------------------- |
 | `routes`            | `loader`, `meta`를 정하고 기능 화면을 조합한다                 |
 | `features/{기능}`   | 한 기능의 화면, 상태, API를 담당한다                           |
-| `components/ui`     | shadcn/ui 코드. 기능에 맞춘 수정은 하지 않는다                 |
-| `components/common` | 데이터를 직접 불러오지 않고 props로만 받는다                   |
+| `components`        | 데이터를 직접 불러오지 않고 props로만 받는다                   |
 | `hooks`             | 특정 기능에 묶이지 않는 로직을 둔다                            |
 | `lib`               | 화면과 관계없는 공통 코드를 둔다                               |
 | `mocks`             | 개발과 테스트에서 쓰는 가상 API를 둔다                         |
@@ -48,7 +45,8 @@ app/
 ## 4. 기능 폴더 정책
 
 - 기능 폴더와 파일은 필요한 시점에 만듭니다. 빈 폴더를 미리 만들지 않습니다.
-- 다른 기능에서도 필요해진 코드는 `components/common`, `hooks`, `lib`로 옮깁니다.
+- 다른 기능에서도 필요해진 코드는 `components`, `hooks`, `lib`로 옮깁니다.
+- 컴포넌트는 한 기능에서만 쓰면 `features/{기능}/components`, 아니면 `components`에 둡니다.
 - 생일 입력(`birth-input`)처럼 처음부터 함께 쓰는 기능은 `features`에 두고 다른 기능에서 불러옵니다.
 
 ## 5. Import 규칙
@@ -57,10 +55,10 @@ app/
 
 ```ts
 // 지양: 다른 기능을 직접 불러옴
-import { ResultCard } from "~/features/f02/components/result-card";
+import { ResultCard } from "~/features/f02/components/ResultCard";
 
 // 권장: 공통으로 옮긴 뒤 불러옴
-import { ResultCard } from "~/components/common/result-card";
+import { ResultCard } from "~/components";
 ```
 
 - 다른 폴더의 파일은 `app`을 뜻하는 `~/`로 불러옵니다.

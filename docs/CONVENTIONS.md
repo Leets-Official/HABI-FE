@@ -7,7 +7,8 @@
 | 변수, 함수        | `camelCase`        | `birthDate`, `formatDate`    |
 | 컴포넌트, 타입    | `PascalCase`       | `BirthInput`, `BattleResult` |
 | 상수              | `UPPER_SNAKE_CASE` | `MAX_MEMBER_COUNT`           |
-| 파일, 폴더        | `kebab-case`       | `birth-input.tsx`            |
+| 컴포넌트 파일     | `PascalCase`       | `BirthInput.tsx`             |
+| 그 외 파일, 폴더  | `kebab-case`       | `session-store.ts`           |
 | 훅                | `use`로 시작       | `useBirthForm`               |
 | 이벤트 핸들러     | `handle`로 시작    | `handleSubmit`               |
 | 참, 거짓을 담는 값 | `is`, `has`로 시작 | `isLoading`, `hasError`      |
@@ -46,16 +47,56 @@ if (isError) return <ErrorMessage />;
 return <ResultCard result={data} />;
 ```
 
+### 작성 방식
+
+```tsx
+export type NoticeVariant = "info" | "error";
+
+const VARIANT_CLASS: Record<NoticeVariant, string> = {
+  info: "bg-surface text-foreground",
+  error: "bg-destructive-soft text-destructive",
+};
+
+interface NoticeProps extends ComponentProps<"div"> {
+  variant?: NoticeVariant;
+}
+
+export function Notice({ variant = "info", className, ...props }: NoticeProps) {
+  return (
+    <div
+      className={cn("rounded-lg p-4", VARIANT_CLASS[variant], className)}
+      {...props}
+    />
+  );
+}
+```
+
+- 한 파일에는 공개 컴포넌트 하나를 두고, 파일 이름은 컴포넌트 이름과 같게 합니다. 그 안에서만 쓰는 작은 컴포넌트는 같은 파일에 `export` 없이 둡니다.
+- 컴포넌트는 선언과 함께 `export`합니다. `default export`는 `routes`의 페이지처럼 React Router가 요구할 때만 씁니다.
+- Props는 `{컴포넌트}Props` 이름의 `interface`로 선언하고, 유니언은 `type`으로 선언합니다. 기본값은 매개변수에서 정합니다.
+- 네이티브 요소를 감싸면 `ComponentProps<"button">` 등을 확장하고 나머지 props를 `{...props}`로 넘깁니다.
+- 피그마의 변형은 `variant`, `size` prop으로 표현합니다.
+- 이벤트 prop은 `on`으로 시작합니다. (`onSelect`)
+- 바깥에서 넘기는 `className`은 너비, 바깥 여백, 정렬에만 씁니다. 색을 바꿔야 하면 `variant`나 상태 prop을 추가합니다.
+- `app/components`의 컴포넌트는 그 폴더의 `index.ts`에 등록하고 `~/components`처럼 폴더에서 불러옵니다. 같은 폴더 안에서는 `./Button`처럼 파일에서 불러옵니다.
+
 ## 3. 스타일
 
 - 조건에 따라 바뀌는 클래스는 `cn`으로 합칩니다.
-- 모양이 여러 가지인 컴포넌트는 `cva`로 나눕니다.
+- 모양이 여러 가지인 컴포넌트는 `VARIANT_CLASS` 같은 `Record` 상수로 클래스를 나눕니다. `variant`와 `size`처럼 기준이 둘 이상이면 `cva`로 합칩니다.
 
-필요한 shadcn/ui 컴포넌트가 `app/components/ui`에 없을 때만 명령어로 추가합니다. 추가한 파일은 함께 커밋합니다.
+필요한 shadcn/ui 컴포넌트가 `app/components`에 없을 때만 명령어로 추가합니다. 추가한 파일은 함께 커밋합니다. shadcn 원본의 코드 스타일은 고치지 않고 아래만 맞춥니다.
 
 ```bash
 pnpm exec shadcn add dialog
+git add app/components/dialog.tsx
+git mv app/components/dialog.tsx app/components/Dialog.tsx
 ```
+
+1. 파일 이름을 `PascalCase`로 바꿉니다. macOS는 대소문자를 구분하지 않아 그냥 바꾸면 git에 반영되지 않으므로 `git mv`를 씁니다.
+2. `~/components/button` 같은 import를 `./Button`으로 고칩니다. 그대로 두면 macOS에서는 되고 CI에서는 실패합니다.
+3. 파일 맨 위에 shadcn 원본이라고 주석을 적습니다. (`Carousel.tsx` 참고)
+4. `index.ts`에 등록합니다.
 
 ### 색상
 
