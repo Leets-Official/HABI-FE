@@ -48,9 +48,23 @@ return <ResultCard result={data} />;
 
 ## 3. 스타일
 
-- 색상 코드를 직접 쓰지 않고 `app/app.css`의 토큰을 씁니다.
 - 조건에 따라 바뀌는 클래스는 `cn`으로 합칩니다.
 - 모양이 여러 가지인 컴포넌트는 `cva`로 나눕니다.
+
+필요한 shadcn/ui 컴포넌트가 `app/components/ui`에 없을 때만 명령어로 추가합니다. 추가한 파일은 함께 커밋합니다.
+
+```bash
+pnpm exec shadcn add dialog
+```
+
+### 색상
+
+- 색상 코드를 직접 쓰지 않고 `app/app.css`의 토큰을 씁니다.
+- 화면에는 `bg-surface`, `text-muted-foreground` 같은 용도별 색만 씁니다. `violet-700` 같은 기본 색은 용도별 색을 정의할 때 씁니다.
+- 피그마의 색 이름과 토큰 이름의 짝은 `app/app.css`의 주석에 있습니다. 피그마의 `text/primary`는 `text-foreground`, `text/brand`는 `text-primary`이므로 헷갈리지 않게 주의합니다.
+- 피그마에 없는 Tailwind 기본 색(`blue-500`, `gray-400` 등)은 제거해서 쓸 수 없습니다.
+- 한 화면에 포인트 색은 하나만 씁니다.
+- 토마토와 바이올렛은 그림에서만 겹쳐 씁니다. 글자와 바탕으로 함께 쓰면 읽기 어렵습니다.
 
 ```tsx
 // 지양
@@ -60,11 +74,18 @@ return <ResultCard result={data} />;
 <p className="text-muted-foreground">안내 문구</p>
 ```
 
-필요한 shadcn/ui 컴포넌트가 `app/components/ui`에 없을 때만 명령어로 추가합니다. 추가한 파일은 함께 커밋합니다.
+### 글자와 아이콘
 
-```bash
-pnpm exec shadcn add dialog
-```
+- 글자는 `type-title-24`, `type-body-16`처럼 피그마 스타일 이름을 딴 클래스를 씁니다. `type-display-*`는 그림 속 큰 제목에만 씁니다.
+- 아이콘은 `lucide-react`를 24 크기(`size-6`)로 씁니다. 글자와 함께 쓸 때 간격은 8(`gap-2`)입니다.
+- 뜻이 바로 떠오르지 않는 아이콘에는 글자를 함께 붙입니다.
+
+### 배치
+
+- 여백은 8, 16, 24(`2`, `4`, `6`)만 씁니다. 같은 묶음은 8, 카드 안쪽은 16, 묶음 사이와 화면 양옆은 24입니다.
+- 모서리는 8(`rounded-sm`), 16(`rounded-lg`), `rounded-full`만 씁니다. 안쪽 모서리는 바깥쪽보다 작게 합니다.
+- 묶음은 선보다 면(`bg-surface`)으로 나눕니다.
+- 화면은 너비 390을 기준으로 네 칸, 칸 사이 8(`grid grid-cols-4 gap-2 px-6`)로 만들고 360과 430에서도 확인합니다.
 
 ## 4. 접근성
 
@@ -72,6 +93,9 @@ pnpm exec shadcn add dialog
 - 의미가 있는 이미지에는 `alt`를 적고, 장식용 이미지는 `alt=""`로 둡니다.
 - 아이콘만 있는 버튼에는 `aria-label`을 넣습니다.
 - 입력창에는 `label`을 연결합니다.
+- 누르는 자리는 48(`size-12`) 이상으로 둡니다.
+- 글자와 바탕의 명도 대비는 4.5 이상, 24 이상인 큰 글자는 3 이상으로 맞춥니다.
+- 오류는 색만으로 알리지 않고 색, 아이콘, 문구를 함께 보여줍니다.
 
 ## 5. 주석
 
