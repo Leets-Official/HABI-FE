@@ -16,7 +16,7 @@ const featureImportPatterns = [
       "!~/features/birth-input/**",
     ],
     message:
-      "다른 기능을 직접 import하지 마세요. 같은 기능 내부는 상대 경로로, 공용 코드는 공통 폴더(components/common, hooks, lib)로 옮겨서 사용하세요.",
+      "다른 기능을 직접 import하지 마세요. 같은 기능 내부는 상대 경로로, 공용 코드는 공통 폴더(components, hooks, lib)로 옮겨서 사용하세요.",
   },
 ];
 
@@ -26,8 +26,8 @@ export default defineConfig(
   tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,
   {
-    // shadcn CLI가 만든 코드는 원본을 유지해 업데이트하기 쉽게 한다.
-    files: ["app/components/ui/**"],
+    // shadcn 원본은 고치지 않으므로 걸리는 규칙을 파일별로 끈다.
+    files: ["app/components/Carousel.tsx"],
     rules: { "react-hooks/set-state-in-effect": "off" },
   },
   {

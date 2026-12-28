@@ -1,10 +1,11 @@
+// shadcn CLI로 추가한 원본이다. 업데이트하기 쉽게 필요한 경우가 아니면 고치지 않는다.
 import * as React from "react";
 import { cn } from "cn";
 import useEmblaCarousel, {
   type UseEmblaCarouselType,
 } from "embla-carousel-react";
 
-import { Button } from "~/components/ui/button";
+import { Button } from "./Button";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
 type CarouselApi = UseEmblaCarouselType[1];
