@@ -1,120 +1,241 @@
 @import "tailwindcss";
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+@import "@fontsource-variable/hahmlet";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* 다크 모드는 없지만, 지우면 shadcn의 dark: 클래스가 기기 설정에 따라 켜진다. */
 @custom-variant dark (&:is(.dark *));
 
+/* 기본 색: 피그마 Foundation의 Color */
+@theme {
+  /* 시안에 없는 Tailwind 기본 색을 쓰지 못하게 한다. */
+  --color-*: initial;
+
+  /* shadcn 컴포넌트가 오버레이 등에 직접 쓰는 색이라 남긴다. */
+  --color-black: #000000;
+  --color-white: #ffffff;
+
+  /* 500은 그림, 700은 버튼 */
+  --color-violet-50: #f6f1fe;
+  --color-violet-100: #eadffc;
+  --color-violet-200: #d3bdf8;
+  --color-violet-300: #b892f3;
+  --color-violet-500: #9a68ec;
+  --color-violet-600: #8149db;
+  --color-violet-700: #6a35c6;
+  --color-violet-800: #52279c;
+  --color-violet-900: #3a1a72;
+  --color-violet-950: #25104b;
+
+  --color-gray-0: #ffffff;
+  --color-gray-50: #f8f7fb;
+  --color-gray-100: #f0eef5;
+  --color-gray-200: #e2dfea;
+  --color-gray-300: #c9c4d4;
+  --color-gray-600: #696278;
+  --color-gray-900: #1f1830;
+  --color-gray-alpha-60: #1f183099;
+
+  /* 500은 그림의 포인트, 600은 큰 제목, 700은 작은 글자 */
+  --color-tomato-50: #fff0ec;
+  --color-tomato-100: #ffd8cf;
+  --color-tomato-500: #ea3a20;
+  --color-tomato-600: #d2280f;
+  --color-tomato-700: #c4240d;
+  --color-tomato-800: #9c1a08;
+
+  /* 그림과 대표 카드의 바탕. 앱 바탕에는 쓰지 않는다. */
+  --color-cream-50: #fff9e8;
+  --color-cream-100: #fff3d0;
+  --color-cream-200: #ffebb3;
+  --color-cream-300: #ffe18a;
+
+  /* 완료를 알릴 때만 쓴다. */
+  --color-green-50: #e9f7ef;
+  --color-green-700: #17784a;
+}
+
 @theme inline {
-  --font-heading: var(--font-sans);
+  /* 화면 글자는 Pretendard, 그림 속 큰 제목만 Hahmlet */
   --font-sans:
-    system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
+    "Pretendard Variable", Pretendard, system-ui, -apple-system,
+    "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-heading: var(--font-sans);
+  --font-picture: "Hahmlet Variable", Hahmlet, "Pretendard Variable", serif;
+
   --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-picture: var(--picture);
+  --color-dim: var(--dim);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-disabled: var(--disabled);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-picture-title: var(--picture-title);
+  --color-picture-point: var(--picture-point);
+  --color-picture-violet: var(--picture-violet);
+  --color-picture-tomato: var(--picture-tomato);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* 모서리는 8, 16, full만 쓴다. shadcn이 쓰는 나머지 단계도 둘 중 하나로 맞춘다. */
+  --radius-*: initial;
+  --radius-xs: 0.5rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.5rem;
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
 }
 
+/*
+ * 용도별 색: 피그마 Foundation의 Semantic Color
+ * shadcn에 같은 용도가 있으면 shadcn 이름을 쓴다. 주석은 피그마 이름이다.
+ */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: var(--color-gray-0); /* bg/canvas */
+  --surface: var(--color-gray-50); /* bg/surface */
+  --picture: var(--color-cream-200); /* bg/picture */
+  --accent: var(--color-violet-50); /* bg/selected */
+  --dim: var(--color-gray-alpha-60); /* bg/dim */
+
+  --primary: var(--color-violet-700); /* fill/primary, text/brand */
+  --primary-pressed: var(--color-violet-800); /* fill/primary-pressed */
+  --secondary: var(--color-violet-100); /* fill/secondary */
+  --disabled: var(--color-gray-200); /* fill/disabled */
+
+  --foreground: var(--color-gray-900); /* text/primary */
+  --muted-foreground: var(--color-gray-600); /* text/secondary */
+  --disabled-foreground: var(--color-gray-300); /* text/disabled */
+  --primary-foreground: var(--color-cream-100); /* text/on-primary */
+  --picture-title: var(--color-tomato-600); /* text/picture-title */
+  --picture-point: var(--color-tomato-700); /* text/point */
+
+  --picture-violet: var(--color-violet-500); /* picture/violet */
+  --picture-tomato: var(--color-tomato-500); /* picture/tomato */
+
+  --success: var(--color-green-700); /* status/success */
+  --success-soft: var(--color-green-50); /* status/success-soft */
+  --destructive: var(--color-tomato-700); /* status/error */
+  --destructive-soft: var(--color-tomato-50); /* status/error-soft */
+
+  --border: var(--color-gray-200); /* border/default */
+  --input: var(--color-gray-200); /* border/default */
+  --ring: var(--color-violet-700); /* border/focus */
+
+  /* 피그마에는 없지만 shadcn 컴포넌트가 필요로 하는 색 */
+  --card: var(--color-gray-0);
+  --card-foreground: var(--color-gray-900);
+  --popover: var(--color-gray-0);
+  --popover-foreground: var(--color-gray-900);
+  --secondary-foreground: var(--color-violet-700);
+  --muted: var(--color-gray-50);
+  --accent-foreground: var(--color-violet-700);
+
+  --radius: 1rem;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/*
+ * 글자: 피그마 Foundation의 Typography
+ * text-로 시작하면 cn이 글자 색으로 보고 지우므로 type-을 쓴다.
+ */
+@utility type-display-32 {
+  font-family: var(--font-picture);
+  font-size: 2rem;
+  line-height: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+@utility type-display-24 {
+  font-family: var(--font-picture);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+@utility type-title-24 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+@utility type-title-20 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+@utility type-title-16 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+@utility type-body-16 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+@utility type-body-14 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+@utility type-label-16 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+@utility type-label-14 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+@utility type-caption-12-medium {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@utility type-caption-12 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 @layer base {
@@ -126,5 +247,9 @@
   }
   html {
     @apply font-sans;
+  }
+  /* 피그마의 아이콘 선 굵기. lucide 기본값은 2다. */
+  .lucide {
+    stroke-width: 1.5;
   }
 }
