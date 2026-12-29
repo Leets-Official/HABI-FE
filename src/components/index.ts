@@ -12,3 +12,4 @@ export {
   CarouselPrevious,
   type CarouselApi,
 } from "./Carousel";
+export { KakaoButton } from "./KakaoButton";

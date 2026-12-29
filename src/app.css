@@ -54,6 +54,10 @@
   /* 완료를 알릴 때만 쓴다. */
   --color-green-50: #e9f7ef;
   --color-green-700: #17784a;
+
+  /* 카카오 공식 색. 카카오 버튼에만 쓴다. */
+  --color-kakao-yellow: #fee500;
+  --color-kakao-label: #191919;
 }
 
 @theme inline {
@@ -95,6 +99,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-kakao: var(--kakao);
+  --color-kakao-foreground: var(--kakao-foreground);
 
   /* 모서리는 8, 16, full만 쓴다. shadcn이 쓰는 나머지 단계도 둘 중 하나로 맞춘다. */
   --radius-*: initial;
@@ -106,6 +112,8 @@
   --radius-2xl: var(--radius);
   --radius-3xl: var(--radius);
   --radius-4xl: var(--radius);
+  /* 카카오 공식 규격 12. 카카오 버튼에만 쓴다. */
+  --radius-kakao: 0.75rem;
 }
 
 /*
@@ -151,6 +159,10 @@
   --secondary-foreground: var(--color-violet-700);
   --muted: var(--color-gray-50);
   --accent-foreground: var(--color-violet-700);
+
+  /* 카카오 공식 규격 */
+  --kakao: var(--color-kakao-yellow);
+  --kakao-foreground: var(--color-kakao-label);
 
   --radius: 1rem;
 }
