@@ -22,6 +22,7 @@ src/app/
 │       ├── schema.ts    # Zod 스키마와 타입
 │       └── store.ts     # 화면 상태
 ├── components/          # 도메인에 속하지 않는 공통 컴포넌트 (shadcn/ui 포함)
+├── assets/              # 코드에서 불러오는 이미지
 ├── hooks/               # 공통 훅
 ├── api/                 # axios instance 등 공통 요청 설정
 ├── lib/                 # 유틸
@@ -41,6 +42,7 @@ src/app/
 | `layouts`           | 여러 페이지에 반복되는 틀을 두고 `<Outlet />`에 페이지를 넣는다 |
 | `features/{도메인}` | 한 도메인의 화면, 상태, API를 담당한다                           |
 | `components`        | 데이터를 직접 불러오지 않고 props로만 받는다                   |
+| `assets`            | 코드에서 import하는 이미지를 둔다. 고정 주소가 필요한 파일은 `public`에 둔다 |
 | `hooks`             | 특정 기능에 묶이지 않는 로직을 둔다                            |
 | `api`               | 모든 요청에 공통인 설정만 둔다. 도메인별 요청은 `features`에 둔다 |
 | `lib`               | 화면과 관계없는 공통 코드를 둔다                               |
