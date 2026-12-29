@@ -1,4 +1,9 @@
-export { Button, buttonVariants } from "./Button";
+export {
+  Button,
+  buttonVariants,
+  type ButtonSize,
+  type ButtonVariant,
+} from "./Button";
 export {
   Carousel,
   CarouselContent,

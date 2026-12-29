@@ -99,6 +99,8 @@ git mv src/app/components/dialog.tsx src/app/components/Dialog.tsx
 3. 파일 맨 위에 shadcn 원본이라고 주석을 적습니다. (`Carousel.tsx` 참고)
 4. `index.ts`에 등록합니다.
 
+`Button.tsx`는 디자인에 맞춰 고친 파일입니다. 명령어가 덮어쓸지 물으면 거절합니다.
+
 ### 색상
 
 - 색상 코드를 직접 쓰지 않고 `src/app/app.css`의 토큰을 씁니다.
@@ -128,6 +130,18 @@ git mv src/app/components/dialog.tsx src/app/components/Dialog.tsx
 - 모서리는 8(`rounded-sm`), 16(`rounded-lg`), `rounded-full`만 씁니다. 안쪽 모서리는 바깥쪽보다 작게 합니다.
 - 묶음은 선보다 면(`bg-surface`)으로 나눕니다.
 - 화면은 너비 390을 기준으로 네 칸, 칸 사이 8(`grid grid-cols-4 gap-2 px-6`)로 만들고 360과 430에서도 확인합니다.
+
+### 버튼
+
+| 쓰는 곳           | 코드                                                   |
+| ----------------- | ------------------------------------------------------ |
+| 주 버튼 (56)      | `<Button size="lg" className="w-full">`                |
+| 주 버튼 아래 (56) | `<Button variant="secondary" size="lg" className="w-full">` |
+| 카드, 모달 안 (48) | `<Button variant="secondary">`                         |
+| 아이콘 버튼 (48)  | `<Button variant="ghost" size="icon" aria-label="닫기">` |
+
+- 주 버튼은 한 화면에 하나만 두고 너비를 꽉 채웁니다.
+- 누를 수 없는 버튼은 `disabled`로 두고, 이유를 문구로 알립니다.
 
 ## 4. 접근성
 
