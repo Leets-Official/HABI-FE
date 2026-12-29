@@ -13,3 +13,4 @@ export {
   type CarouselApi,
 } from "./Carousel";
 export { KakaoButton } from "./KakaoButton";
+export { TextButton } from "./TextButton";
