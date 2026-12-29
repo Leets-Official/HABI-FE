@@ -6,7 +6,8 @@
 
 - 주소, 요청값, 응답값은 노션의 API 명세서를 기준으로 합니다.
 - 명세서가 나오기 전에는 가상 API로 화면을 개발합니다.
-- 컴포넌트에서는 `fetch`를 직접 쓰지 않고 기능별 Query 훅을 씁니다.
+- 요청은 `axios`로 보내고, 공통 설정은 `src/app/api/instance.ts` 한 곳에서 관리합니다.
+- 컴포넌트에서는 `axios`나 `fetch`를 직접 쓰지 않고 도메인별 Query 훅을 씁니다.
 
 ### 응답 형식
 
@@ -39,9 +40,11 @@ cp .env.example .env
 | 코드                 | 위치                            |
 | -------------------- | ------------------------------- |
 | 가상 API             | `src/app/mocks/handlers.ts`         |
-| 응답 스키마와 타입   | `src/app/features/기능명/schema.ts` |
-| 요청 함수, Query 훅  | `src/app/features/기능명/api.ts`    |
-| 공통 요청 함수       | `src/app/lib/api.ts` (추가 예정)    |
+| 응답 스키마와 타입   | `src/app/features/도메인/schema.ts` |
+| 요청 함수, Query 훅  | `src/app/features/도메인/api.ts`    |
+| 공통 요청 설정       | `src/app/api/instance.ts` (추가 예정) |
+
+`api` 폴더에는 서버 주소, 쿠키, 오류 처리처럼 모든 요청에 공통인 설정만 둡니다. 도메인별 요청은 `features/도메인/api.ts`에 둡니다.
 
 ## 4. 가상 API
 
@@ -75,17 +78,32 @@ http.get(`${BASE_URL}/example`, () =>
 
 ## 5. 데이터 조회
 
-기능의 `api.ts`에 Query 훅을 만듭니다. 응답은 Zod로 검증합니다.
+공통 설정은 instance에 한 번만 적습니다.
+
+```ts
+// src/app/api/instance.ts
+import axios from "axios";
+
+export const api = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL,
+});
+```
+
+- 쿠키를 함께 보내는 `withCredentials`와 공통 오류 처리는 로그인 방식과 오류 형식이 정해진 뒤 추가합니다.
+- instance에 사용자별 쿠키나 토큰을 저장하지 않습니다. 서버에서는 여러 사용자가 같은 instance를 씁니다.
+
+도메인의 `api.ts`에 요청 함수와 Query 훅을 만듭니다. 응답은 Zod로 검증합니다.
 
 ```ts
 import { useQuery } from "@tanstack/react-query";
 
+import { api } from "~/api/instance";
+
 import { exampleSchema } from "./schema";
 
 async function getExample() {
-  const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/example`);
-  if (!response.ok) throw new Error("요청에 실패했습니다.");
-  return exampleSchema.parse(await response.json());
+  const { data } = await api.get("/example");
+  return exampleSchema.parse(data);
 }
 
 export function useExample() {
@@ -95,7 +113,7 @@ export function useExample() {
 
 | 항목              | 규칙                                                    |
 | ----------------- | ------------------------------------------------------- |
-| `queryKey`        | `["f01", id]`처럼 기능 이름으로 시작                    |
+| `queryKey`        | `["battle", id]`처럼 도메인 이름으로 시작               |
 | 저장, 수정, 삭제  | `useMutation` 사용, 성공하면 `invalidateQueries`로 갱신 |
 | 다시 요청하는 기준 | 1분이 지난 뒤 (`src/app/lib/query-client.ts`)               |
 | 실패했을 때       | 한 번 더 시도 (`src/app/lib/query-client.ts`)               |
@@ -110,7 +128,7 @@ export function useExample() {
 ## 7. 명세서가 나오면 할 일
 
 - [ ] 로그인 방식과 오류 응답 형식을 BE와 확정
-- [ ] 공통 요청 함수 `src/app/lib/api.ts` 추가. 서버 주소, 쿠키, 오류 처리 담당
-- [ ] 기능별 `fetch`를 공통 요청 함수로 교체
+- [ ] `axios`를 설치하고 `src/app/api/instance.ts` 추가. 첫 API를 연결할 때 진행
+- [ ] instance에 쿠키 설정과 공통 오류 처리 추가
 - [ ] 가상 API를 실제 API로 하나씩 교체
 - [ ] 이 문서의 예시를 실제 내용으로 수정
