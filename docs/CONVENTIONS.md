@@ -162,7 +162,7 @@ staleTime: 60 * 1000,
 
 ## 7. 테스트
 
-- 테스트 파일은 대상 파일 옆에 `파일명.test.ts`로 둡니다.
+- 테스트 파일은 대상 파일 옆에 두고, 대상 파일 이름을 대소문자까지 그대로 따릅니다. `session-store.ts`는 `session-store.test.ts`, `BirthInput.tsx`는 `BirthInput.test.tsx`입니다.
 - 내부 구현이 아니라 사용자에게 보이는 동작을 확인합니다.
 - 생일 입력 규칙처럼 틀리면 안 되는 로직부터 작성합니다.
 

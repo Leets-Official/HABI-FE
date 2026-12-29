@@ -22,7 +22,7 @@ React Router 8 Framework Mode(SSR), React 19, TypeScript, Tailwind CSS 4로 만�
 
 ## 꼭 지킬 것
 
-- import는 `routes, layouts → features → 공통(components, hooks, api, lib)` 방향으로만 합니다. 기능끼리는 서로 import하지 않습니다.
+- import는 `routes, layouts → features → 공통(components, hooks, api, lib)` 방향으로만 합니다. 기능끼리는 서로 import하지 않습니다. 단, 처음부터 함께 쓰는 `birth-input`은 다른 기능에서 import할 수 있습니다.
 - `window`, `document`, `sessionStorage`는 `useEffect`나 이벤트 핸들러에서만 씁니다.
 - 서버의 전역 변수에 사용자 데이터를 담지 않습니다.
 - 생일, 이름, 계정 정보를 주소, 로그, 테스트 데이터에 넣지 않습니다.
