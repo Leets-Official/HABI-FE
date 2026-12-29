@@ -12,5 +12,6 @@ export {
   CarouselPrevious,
   type CarouselApi,
 } from "./Carousel";
+export { IconButton, type IconButtonIcon } from "./IconButton";
 export { KakaoButton } from "./KakaoButton";
 export { TextButton } from "./TextButton";

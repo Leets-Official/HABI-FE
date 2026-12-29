@@ -138,7 +138,7 @@ git mv src/components/dialog.tsx src/components/Dialog.tsx
 | 주 버튼 (56)      | `<Button size="lg" className="w-full">`                |
 | 주 버튼 아래 (56) | `<Button variant="secondary" size="lg" className="w-full">` |
 | 카드, 모달 안 (48) | `<Button variant="secondary">`                         |
-| 아이콘 버튼 (48)  | `<Button variant="ghost" size="icon" aria-label="닫기">` |
+| 아이콘 버튼 (48)  | `<IconButton icon="close" aria-label="닫기">` |
 | 카카오 로그인 (56) | `<KakaoButton className="w-full" isLoading={isPending}>` |
 | 주 버튼 아래 글자 버튼 (48) | `<TextButton className="w-full" isLoading={isPending}>` |
 
