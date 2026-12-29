@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+
+language: ko-KR
+early_access: false
+
+tone_instructions: "한국어로 짧고 기술적으로 리뷰한다. 버그, 개인정보 노출, SSR 오류, 접근성, 타입, API 계약, 회귀 위험을 우선 지적한다. 린트가 막는 any, console.log, import 방향과 포맷은 지적하지 않는다. 네이밍이나 취향 위주의 코멘트는 남기지 않는다."
+
+reviews:
+  profile: chill
+  # 지적이 모두 해결되면 코드래빗이 승인한다.
+  request_changes_workflow: true
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - "^develop$"
+      - "^main$"
+
+  path_filters:
+    - "!public/mockServiceWorker.js"
+
+  path_instructions:
+    - path: "src/app/**/*.{ts,tsx}"
+      instructions: |
+        - 생일, 이름, 계정 정보가 주소, 로그, 테스트 데이터에 들어가면 지적한다.
+        - 생일이 담긴 요청이 loader를 거치면 지적한다. 브라우저에서 API로 바로 보내야 한다.
+        - window, document, sessionStorage를 useEffect나 이벤트 핸들러 밖에서 쓰면 지적한다.
+        - 서버의 전역 변수에 사용자 데이터를 담으면 지적한다.
+        - 색상 코드를 직접 쓰면 src/app/app.css의 토큰을 쓰도록 지적한다.
+        - 같은 UI나 상태 로직이 반복되면 구체적인 통합 방향과 함께 지적한다.
+    - path: "src/app/components/**"
+      instructions: |
+        - 파일 맨 위에 shadcn 원본이라고 적힌 파일은 스타일이나 구조 개선을 제안하지 않는다. 실제 버그만 지적한다.
+
+chat:
+  auto_reply: true
+
+knowledge_base:
+  opt_out: false
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "docs/ARCHITECTURE.md"
+      - "docs/CONVENTIONS.md"
+      - "docs/API.md"
+      - "docs/GIT_WORKFLOW.md"

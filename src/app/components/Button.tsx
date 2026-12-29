@@ -1,3 +1,4 @@
+// shadcn CLI로 추가한 원본이다. 업데이트하기 쉽게 필요한 경우가 아니면 고치지 않는다.
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
