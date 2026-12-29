@@ -78,19 +78,19 @@ export function Notice({ variant = "info", className, ...props }: NoticeProps) {
 - 피그마의 변형은 `variant`, `size` prop으로 표현합니다.
 - 이벤트 prop은 `on`으로 시작합니다. (`onSelect`)
 - 바깥에서 넘기는 `className`은 너비, 바깥 여백, 정렬에만 씁니다. 색을 바꿔야 하면 `variant`나 상태 prop을 추가합니다.
-- `app/components`의 컴포넌트는 그 폴더의 `index.ts`에 등록하고 `~/components`처럼 폴더에서 불러옵니다. 같은 폴더 안에서는 `./Button`처럼 파일에서 불러옵니다.
+- `src/app/components`의 컴포넌트는 그 폴더의 `index.ts`에 등록하고 `~/components`처럼 폴더에서 불러옵니다. 같은 폴더 안에서는 `./Button`처럼 파일에서 불러옵니다.
 
 ## 3. 스타일
 
 - 조건에 따라 바뀌는 클래스는 `cn`으로 합칩니다.
 - 모양이 여러 가지인 컴포넌트는 `VARIANT_CLASS` 같은 `Record` 상수로 클래스를 나눕니다. `variant`와 `size`처럼 기준이 둘 이상이면 `cva`로 합칩니다.
 
-필요한 shadcn/ui 컴포넌트가 `app/components`에 없을 때만 명령어로 추가합니다. 추가한 파일은 함께 커밋합니다. shadcn 원본의 코드 스타일은 고치지 않고 아래만 맞춥니다.
+필요한 shadcn/ui 컴포넌트가 `src/app/components`에 없을 때만 명령어로 추가합니다. 추가한 파일은 함께 커밋합니다. shadcn 원본의 코드 스타일은 고치지 않고 아래만 맞춥니다.
 
 ```bash
 pnpm exec shadcn add dialog
-git add app/components/dialog.tsx
-git mv app/components/dialog.tsx app/components/Dialog.tsx
+git add src/app/components/dialog.tsx
+git mv src/app/components/dialog.tsx src/app/components/Dialog.tsx
 ```
 
 1. 파일 이름을 `PascalCase`로 바꿉니다. macOS는 대소문자를 구분하지 않아 그냥 바꾸면 git에 반영되지 않으므로 `git mv`를 씁니다.
@@ -100,9 +100,9 @@ git mv app/components/dialog.tsx app/components/Dialog.tsx
 
 ### 색상
 
-- 색상 코드를 직접 쓰지 않고 `app/app.css`의 토큰을 씁니다.
+- 색상 코드를 직접 쓰지 않고 `src/app/app.css`의 토큰을 씁니다.
 - 화면에는 `bg-surface`, `text-muted-foreground` 같은 용도별 색만 씁니다. `violet-700` 같은 기본 색은 용도별 색을 정의할 때 씁니다.
-- 피그마의 색 이름과 토큰 이름의 짝은 `app/app.css`의 주석에 있습니다. 피그마의 `text/primary`는 `text-foreground`, `text/brand`는 `text-primary`이므로 헷갈리지 않게 주의합니다.
+- 피그마의 색 이름과 토큰 이름의 짝은 `src/app/app.css`의 주석에 있습니다. 피그마의 `text/primary`는 `text-foreground`, `text/brand`는 `text-primary`이므로 헷갈리지 않게 주의합니다.
 - 피그마에 없는 Tailwind 기본 색(`blue-500`, `gray-400` 등)은 제거해서 쓸 수 없습니다.
 - 한 화면에 포인트 색은 하나만 씁니다.
 - 토마토와 바이올렛은 그림에서만 겹쳐 씁니다. 글자와 바탕으로 함께 쓰면 읽기 어렵습니다.

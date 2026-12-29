@@ -12,7 +12,7 @@ HABI-FE는 React Router Framework Mode 기반의 SSR 프로젝트입니다. 초�
 ## 2. 폴더 구조
 
 ```text
-app/
+src/app/
 ├── routes/              # 주소별 페이지
 ├── features/
 │   └── {기능}/          # 화면 ID 사용 (예: f01, f02)
@@ -61,13 +61,13 @@ import { ResultCard } from "~/features/f02/components/ResultCard";
 import { ResultCard } from "~/components";
 ```
 
-- 다른 폴더의 파일은 `app`을 뜻하는 `~/`로 불러옵니다.
+- 다른 폴더의 파일은 `src/app`을 뜻하는 `~/`로 불러옵니다.
 - 같은 기능 안의 파일은 `./schema`처럼 상대 경로로 불러옵니다.
 
 ## 6. 페이지 추가
 
-1. `app/routes`에 페이지 파일을 만듭니다.
-2. `app/routes.ts`에 주소를 등록합니다.
+1. `src/app/routes`에 페이지 파일을 만듭니다.
+2. `src/app/routes.ts`에 주소를 등록합니다.
 
 ```ts
 import { type RouteConfig, index, route } from "@react-router/dev/routes";

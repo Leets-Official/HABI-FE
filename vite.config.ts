@@ -9,6 +9,10 @@ export default defineConfig({
   },
   optimizeDeps: {
     // 첫 접속 때 의존성을 뒤늦게 찾아 504가 나지 않도록 시작할 때 미리 찾는다.
-    entries: ["app/entry.client.tsx", "app/root.tsx", "app/routes/**/*.tsx"],
+    entries: [
+      "src/app/entry.client.tsx",
+      "src/app/root.tsx",
+      "src/app/routes/**/*.tsx",
+    ],
   },
 });

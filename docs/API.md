@@ -38,14 +38,14 @@ cp .env.example .env
 
 | 코드                 | 위치                            |
 | -------------------- | ------------------------------- |
-| 가상 API             | `app/mocks/handlers.ts`         |
-| 응답 스키마와 타입   | `app/features/기능명/schema.ts` |
-| 요청 함수, Query 훅  | `app/features/기능명/api.ts`    |
-| 공통 요청 함수       | `app/lib/api.ts` (추가 예정)    |
+| 가상 API             | `src/app/mocks/handlers.ts`         |
+| 응답 스키마와 타입   | `src/app/features/기능명/schema.ts` |
+| 요청 함수, Query 훅  | `src/app/features/기능명/api.ts`    |
+| 공통 요청 함수       | `src/app/lib/api.ts` (추가 예정)    |
 
 ## 4. 가상 API
 
-`app/mocks/handlers.ts`에 추가합니다. 브라우저와 서버의 `loader` 요청에 모두 적용됩니다.
+`src/app/mocks/handlers.ts`에 추가합니다. 브라우저와 서버의 `loader` 요청에 모두 적용됩니다.
 
 ```ts
 import { http, HttpResponse, type RequestHandler } from "msw";
@@ -97,8 +97,8 @@ export function useExample() {
 | ----------------- | ------------------------------------------------------- |
 | `queryKey`        | `["f01", id]`처럼 기능 이름으로 시작                    |
 | 저장, 수정, 삭제  | `useMutation` 사용, 성공하면 `invalidateQueries`로 갱신 |
-| 다시 요청하는 기준 | 1분이 지난 뒤 (`app/lib/query-client.ts`)               |
-| 실패했을 때       | 한 번 더 시도 (`app/lib/query-client.ts`)               |
+| 다시 요청하는 기준 | 1분이 지난 뒤 (`src/app/lib/query-client.ts`)               |
+| 실패했을 때       | 한 번 더 시도 (`src/app/lib/query-client.ts`)               |
 
 ## 6. 개인정보 규칙
 
@@ -110,7 +110,7 @@ export function useExample() {
 ## 7. 명세서가 나오면 할 일
 
 - [ ] 로그인 방식과 오류 응답 형식을 BE와 확정
-- [ ] 공통 요청 함수 `app/lib/api.ts` 추가. 서버 주소, 쿠키, 오류 처리 담당
+- [ ] 공통 요청 함수 `src/app/lib/api.ts` 추가. 서버 주소, 쿠키, 오류 처리 담당
 - [ ] 기능별 `fetch`를 공통 요청 함수로 교체
 - [ ] 가상 API를 실제 API로 하나씩 교체
 - [ ] 이 문서의 예시를 실제 내용으로 수정
