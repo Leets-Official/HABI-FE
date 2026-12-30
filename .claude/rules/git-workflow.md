@@ -11,7 +11,7 @@
 | 작업 브랜치 | 이슈별 작업 | `develop`   | `develop` |
 | `hotfix/*`  | 급한 수정   | `main`      | `main`    |
 
-- 브랜치 이름은 `타입/이슈번호-작업내용` 형식이며 자동으로 만들어집니다.
+- 브랜치 이름은 `타입/이슈번호-작업내용` 형식이며 자동으로 만들어집니다. 작업내용은 `design-tokens`처럼 짧은 영어 소문자를 추천합니다.
 - `main`과 `develop`에는 직접 커밋하지 않습니다.
 - `main`으로 가는 PR은 `develop`과 `hotfix/*`에서만 올릴 수 있고, CodeRabbit 자동 리뷰는 하지 않습니다.
 - `hotfix/*`를 `main`에 병합했다면 `develop`에도 반영합니다.
@@ -19,7 +19,7 @@
 이슈에 달린 댓글의 명령어로 이동합니다.
 
 ```bash
-git fetch origin && git switch chore/20-디자인-토큰-설정
+git fetch origin && git switch chore/20-design-tokens
 ```
 
 ## 2. 커밋
