@@ -6,7 +6,7 @@
 
 - 주소, 요청값, 응답값은 노션의 API 명세서를 기준으로 합니다.
 - 명세서가 나오기 전에는 가상 API로 화면을 개발합니다.
-- 요청은 `axios`로 보내고, 공통 설정은 `src/app/api/instance.ts` 한 곳에서 관리합니다.
+- 요청은 `axios`로 보내고, 공통 설정은 `src/api/instance.ts` 한 곳에서 관리합니다.
 - 컴포넌트에서는 `axios`나 `fetch`를 직접 쓰지 않고 도메인별 Query 훅을 씁니다.
 
 ### 응답 형식
@@ -39,16 +39,16 @@ cp .env.example .env
 
 | 코드                 | 위치                            |
 | -------------------- | ------------------------------- |
-| 가상 API             | `src/app/mocks/handlers.ts`         |
-| 응답 스키마와 타입   | `src/app/features/도메인/schema.ts` |
-| 요청 함수, Query 훅  | `src/app/features/도메인/api.ts`    |
-| 공통 요청 설정       | `src/app/api/instance.ts` (추가 예정) |
+| 가상 API             | `src/mocks/handlers.ts`         |
+| 응답 스키마와 타입   | `src/features/도메인/schema.ts` |
+| 요청 함수, Query 훅  | `src/features/도메인/api.ts`    |
+| 공통 요청 설정       | `src/api/instance.ts` (추가 예정) |
 
 `api` 폴더에는 서버 주소, 쿠키, 오류 처리처럼 모든 요청에 공통인 설정만 둡니다. 도메인별 요청은 `features/도메인/api.ts`에 둡니다.
 
 ## 4. 가상 API
 
-`src/app/mocks/handlers.ts`에 추가합니다. 브라우저와 서버의 `loader` 요청에 모두 적용됩니다.
+`src/mocks/handlers.ts`에 추가합니다. 브라우저와 서버의 `loader` 요청에 모두 적용됩니다.
 
 ```ts
 import { http, HttpResponse, type RequestHandler } from "msw";
@@ -81,7 +81,7 @@ http.get(`${BASE_URL}/example`, () =>
 공통 설정은 instance에 한 번만 적습니다.
 
 ```ts
-// src/app/api/instance.ts
+// src/api/instance.ts
 import axios from "axios";
 
 export const api = axios.create({
@@ -115,8 +115,8 @@ export function useExample() {
 | ----------------- | ------------------------------------------------------- |
 | `queryKey`        | `["battle", id]`처럼 도메인 이름으로 시작               |
 | 저장, 수정, 삭제  | `useMutation` 사용, 성공하면 `invalidateQueries`로 갱신 |
-| 다시 요청하는 기준 | 1분이 지난 뒤 (`src/app/lib/query-client.ts`)               |
-| 실패했을 때       | 한 번 더 시도 (`src/app/lib/query-client.ts`)               |
+| 다시 요청하는 기준 | 1분이 지난 뒤 (`src/lib/query-client.ts`)               |
+| 실패했을 때       | 한 번 더 시도 (`src/lib/query-client.ts`)               |
 
 ## 6. 개인정보 규칙
 
@@ -128,7 +128,7 @@ export function useExample() {
 ## 7. 명세서가 나오면 할 일
 
 - [ ] 로그인 방식과 오류 응답 형식을 BE와 확정
-- [ ] `axios`를 설치하고 `src/app/api/instance.ts` 추가. 첫 API를 연결할 때 진행
+- [ ] `axios`를 설치하고 `src/api/instance.ts` 추가. 첫 API를 연결할 때 진행
 - [ ] instance에 쿠키 설정과 공통 오류 처리 추가
 - [ ] 가상 API를 실제 API로 하나씩 교체
 - [ ] 이 문서의 예시를 실제 내용으로 수정

@@ -27,7 +27,7 @@ export default defineConfig(
   reactHooks.configs.flat.recommended,
   {
     // shadcn 원본은 고치지 않으므로 걸리는 규칙을 파일별로 끈다.
-    files: ["src/app/components/Carousel.tsx"],
+    files: ["src/components/Carousel.tsx"],
     rules: { "react-hooks/set-state-in-effect": "off" },
   },
   {
@@ -37,7 +37,7 @@ export default defineConfig(
   },
   {
     // 공통 계층은 routes, layouts, features를 참조할 수 없다.
-    files: ["src/app/{components,hooks,api,lib}/**"],
+    files: ["src/{components,hooks,api,lib}/**"],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -60,14 +60,14 @@ export default defineConfig(
   },
   {
     // features 간 직접 참조와 역방향(routes, layouts) 참조를 막는다. (birth-input 공용 기능 제외)
-    files: ["src/app/features/**"],
+    files: ["src/features/**"],
     rules: {
       "no-restricted-imports": ["error", { patterns: featureImportPatterns }],
     },
   },
   // 상대 경로로 기능 폴더 밖을 참조하는 것도 막는다. 폴더 깊이만큼 '../'를 쓰면 기능 폴더를 벗어난다.
   ...[1, 2, 3, 4].map((depth) => ({
-    files: [`src/app/features/${"*/".repeat(depth)}*`],
+    files: [`src/features/${"*/".repeat(depth)}*`],
     rules: {
       "no-restricted-imports": [
         "error",
