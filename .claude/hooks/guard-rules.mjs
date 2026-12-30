@@ -14,10 +14,10 @@ const filePath = input.file_path ?? '';
 const content = input.new_string ?? input.content ?? '';
 const command = input.command ?? '';
 
-// 따옴표 안의 글자와 heredoc 본문은 명령이 아니므로 뺀다.
-const heredocAt = command.indexOf('<<');
-const heredocLineEnd = command.indexOf('\n', heredocAt);
-const commandHead = (heredocAt === -1 || heredocLineEnd === -1 ? command : command.slice(0, heredocLineEnd))
+// heredoc 본문과 따옴표 안의 글자는 명령이 아니므로 빼고, 역슬래시로 나눈 줄은 잇는다.
+const shell = command
+  .replace(/<<-?[ \t]*(['"]?)(\w+)\1([^\n]*)\n(?:[^\n]*\n)*?[ \t]*\2(?![^\s)])/g, '$3')
+  .replace(/\\\n/g, ' ')
   .replace(/'[^']*'/g, "''")
   .replace(/"(?:[^"\\]|\\.)*"/g, '""');
 
@@ -26,15 +26,18 @@ function block(message) {
   process.exit(2);
 }
 
-if (/(^|&&|\|\||[;|(])\s*(npm|yarn|npx|bunx?)(\s|$)/m.test(commandHead)) {
+if (/(^|[;&|(])\s*(sudo\s+)?(\w+=\S*\s+)*(npm|yarn|npx|bunx?)(\s|$)/m.test(shell)) {
   block('이 프로젝트는 pnpm만 씁니다. (pnpm, pnpm exec, pnpm dlx)');
 }
 
-const isCommit = /\bgit\b[^;&|\n]*\bcommit\b/.test(commandHead);
+// git 바로 뒤의 하위 명령이 commit일 때만 커밋으로 본다. (git log --grep commit 제외)
+const commitArgs = [...shell.matchAll(/\bgit((?:\s+-[cC]\s+\S+|\s+--?[\w-]+(?:=\S*)?)*\s+commit\b[^;&|\n]*)/g)].map(
+  (m) => m[1],
+);
 const skipsHooks =
-  /\bcommit\b[^;&|\n]*\s(--no-verify\b|-[a-zA-Z]*n[a-zA-Z]*\b)/.test(commandHead) ||
-  /\bHUSKY=0\b|core\.hooksPath/.test(commandHead);
-if (isCommit && skipsHooks) {
+  commitArgs.some((args) => /\scommit\b.*\s(--no-verify\b|-[a-zA-Z]*n[a-zA-Z]*\b)/.test(args)) ||
+  /\bHUSKY=0\b|core\.hooksPath/.test(shell);
+if (commitArgs.length > 0 && skipsHooks) {
   block('커밋 훅을 건너뛰지 말고 실패 원인을 고쳐 주세요.');
 }
 

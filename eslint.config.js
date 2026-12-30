@@ -19,7 +19,7 @@ const commonImportPatterns = [
 
 const featureImportPatterns = [
   {
-    regex: '^~/api/[^/]+/api$',
+    regex: '^~/api/(instance|[^/]+/api)(\\.ts)?$',
     message: '요청 함수를 직접 부르지 말고 같은 도메인의 query.ts에 있는 훅을 사용하세요.',
   },
   {
@@ -61,6 +61,24 @@ export default defineConfig(
     },
   },
   {
+    // 공통 컴포넌트는 데이터를 props로만 받는다.
+    files: ['src/components/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            ...commonImportPatterns,
+            {
+              regex: '^(~|(\\./)*(\\.\\./)+)/?api/',
+              message: '공통 컴포넌트에서는 API를 부르지 말고 데이터를 props로 받으세요.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     // API 도메인끼리는 서로 참조하지 않는다. 공통 설정(instance)만 함께 쓴다.
     files: ['src/api/*/**'],
     rules: {
@@ -70,7 +88,7 @@ export default defineConfig(
           patterns: [
             ...commonImportPatterns,
             {
-              regex: '^(~/api/|\\.\\./)(?!instance$)',
+              regex: '^(~/api/|(\\./)*\\.\\./)(?!instance(\\.ts)?$)',
               message: '다른 API 도메인을 import하지 마세요. 여러 도메인을 함께 써야 하면 features에서 합치세요.',
             },
           ],
