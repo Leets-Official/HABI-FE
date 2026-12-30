@@ -44,6 +44,7 @@ fix: 윤달 날짜 검증 오류 수정
 - 한글로 짧고 명확하게 작성합니다.
 - 성격이 다른 변경은 나눠서 커밋합니다.
 - 커밋 메시지에는 이슈 번호를 적지 않습니다. 이슈는 PR 본문에서 연결합니다.
+- 커밋과 PR에 `Co-Authored-By: Claude`, `Generated with Claude Code` 같은 AI 출처를 남기지 않습니다.
 
 ## 3. Pull Request
 
