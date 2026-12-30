@@ -1,18 +1,17 @@
-import { expect, test } from "vitest";
+import { expect, test } from 'vitest';
 
-import { createSessionStore } from "./session-store";
+import { createSessionStore } from './session-store';
 
-const createStore = () =>
-  createSessionStore<{ step: number }>("test", () => ({ step: 0 }));
+const createStore = () => createSessionStore<{ step: number }>('test', () => ({ step: 0 }));
 
-test("바꾼 값을 sessionStorage에만 저장한다", () => {
+test('바꾼 값을 sessionStorage에만 저장한다', () => {
   createStore().setState({ step: 2 });
 
-  expect(sessionStorage.getItem("test")).toContain('"step":2');
-  expect(localStorage.getItem("test")).toBeNull();
+  expect(sessionStorage.getItem('test')).toContain('"step":2');
+  expect(localStorage.getItem('test')).toBeNull();
 });
 
-test("rehydrate를 호출해야 저장된 값을 불러온다", async () => {
+test('rehydrate를 호출해야 저장된 값을 불러온다', async () => {
   createStore().setState({ step: 2 });
 
   const store = createStore();

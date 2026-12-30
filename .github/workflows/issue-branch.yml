@@ -19,7 +19,7 @@ jobs:
 
       - name: 브랜치 생성, 제목과 라벨, 담당자 설정
         env:
-          PYTHONUTF8: "1"
+          PYTHONUTF8: '1'
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           ISSUE: ${{ github.event.issue.number }}

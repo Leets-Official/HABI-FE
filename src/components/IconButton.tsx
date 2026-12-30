@@ -1,23 +1,23 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button";
+import { Button as ButtonPrimitive } from '@base-ui/react/button';
 
-import chevronLeft from "~/assets/chevron-left.svg";
-import menu from "~/assets/menu.svg";
-import x from "~/assets/x.svg";
-import { cn } from "~/lib/utils";
+import chevronLeft from '~/assets/chevron-left.svg';
+import menu from '~/assets/menu.svg';
+import x from '~/assets/x.svg';
+import { cn } from '~/lib/utils';
 
-export type IconButtonIcon = "back" | "close" | "closeLeft" | "menu";
+export type IconButtonIcon = 'back' | 'close' | 'closeLeft' | 'menu';
 
 // 화면 여백에 맞춰 아이콘을 누르는 영역의 왼쪽이나 오른쪽 끝에 붙인다.
-const ICON: Record<IconButtonIcon, { src: string; side: "left" | "right" }> = {
-  back: { src: chevronLeft, side: "left" },
-  close: { src: x, side: "right" },
-  closeLeft: { src: x, side: "left" },
-  menu: { src: menu, side: "right" },
+const ICON: Record<IconButtonIcon, { src: string; side: 'left' | 'right' }> = {
+  back: { src: chevronLeft, side: 'left' },
+  close: { src: x, side: 'right' },
+  closeLeft: { src: x, side: 'left' },
+  menu: { src: menu, side: 'right' },
 };
 
-interface IconButtonProps extends Omit<ButtonPrimitive.Props, "children"> {
+interface IconButtonProps extends Omit<ButtonPrimitive.Props, 'children'> {
   icon: IconButtonIcon;
-  "aria-label": string;
+  'aria-label': string;
 }
 
 export function IconButton({ icon, className, ...props }: IconButtonProps) {
@@ -27,8 +27,8 @@ export function IconButton({ icon, className, ...props }: IconButtonProps) {
     <ButtonPrimitive
       data-slot="icon-button"
       className={cn(
-        "group/icon-button relative inline-flex size-12 shrink-0 items-center outline-none select-none disabled:pointer-events-none",
-        side === "right" && "justify-end",
+        'group/icon-button relative inline-flex size-12 shrink-0 items-center outline-none select-none disabled:pointer-events-none',
+        side === 'right' && 'justify-end',
         className,
       )}
       {...props}
@@ -37,8 +37,8 @@ export function IconButton({ icon, className, ...props }: IconButtonProps) {
       <span
         aria-hidden
         className={cn(
-          "absolute top-1 size-10 rounded-full group-focus-visible/icon-button:ring-3 group-focus-visible/icon-button:ring-ring/50 group-active/icon-button:bg-pressed",
-          side === "left" ? "-left-2" : "-right-2",
+          'absolute top-1 size-10 rounded-full group-focus-visible/icon-button:ring-3 group-focus-visible/icon-button:ring-ring/50 group-active/icon-button:bg-pressed',
+          side === 'left' ? '-left-2' : '-right-2',
         )}
       />
       <img src={src} alt="" className="relative size-6 shrink-0" />

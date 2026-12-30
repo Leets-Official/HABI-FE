@@ -1,10 +1,7 @@
-import { Button } from "~/components";
+import { Button } from '~/components';
 
 export function meta() {
-  return [
-    { title: "합이" },
-    { name: "description", content: "합이(HABI) 프론트엔드" },
-  ];
+  return [{ title: '합이' }, { name: 'description', content: '합이(HABI) 프론트엔드' }];
 }
 
 export default function Home() {
