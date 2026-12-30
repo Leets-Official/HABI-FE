@@ -1,6 +1,13 @@
-export { Button, buttonVariants, type ButtonSize, type ButtonVariant } from './Button';
-export { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from './Carousel';
-export { IconButton, type IconButtonIcon } from './IconButton';
-export { KakaoButton } from './KakaoButton';
-export { Spinner } from './Spinner';
-export { TextButton } from './TextButton';
+export { Button, buttonVariants, type ButtonSize, type ButtonVariant } from './common/Button';
+export {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  type CarouselApi,
+} from './common/Carousel';
+export { IconButton, type IconButtonIcon } from './common/IconButton';
+export { KakaoButton } from './common/KakaoButton';
+export { Spinner } from './common/Spinner';
+export { TextButton } from './common/TextButton';

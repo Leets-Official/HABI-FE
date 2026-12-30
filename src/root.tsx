@@ -6,7 +6,7 @@ import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration }
 import { createQueryClient } from '~/lib/query-client';
 
 import type { Route } from './+types/root';
-import './app.css';
+import './styles/index.css';
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (

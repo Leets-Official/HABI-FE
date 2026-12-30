@@ -3,6 +3,7 @@
 @import '@fontsource-variable/hahmlet';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
+@import './global.css';
 
 /* 다크 모드는 없지만, 지우면 shadcn의 dark: 클래스가 기기 설정에 따라 켜진다. */
 @custom-variant dark (&:is(.dark *));
@@ -253,20 +254,4 @@
   line-height: 1rem;
   font-weight: 400;
   letter-spacing: 0;
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-  html {
-    @apply font-sans;
-  }
-  /* 피그마의 아이콘 선 굵기. lucide 기본값은 2다. */
-  .lucide {
-    stroke-width: 1.5;
-  }
 }

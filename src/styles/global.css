@@ -1,0 +1,16 @@
+/* 태그에 기본으로 적용하는 스타일. 색, 모서리, 글자 토큰은 index.css에 둔다. */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  /* 피그마의 아이콘 선 굵기. lucide 기본값은 2다. */
+  .lucide {
+    stroke-width: 1.5;
+  }
+}
