@@ -11,7 +11,6 @@
     "paths": {
       "~/*": ["./src/*"]
     },
-    "esModuleInterop": true,
     "verbatimModuleSyntax": true,
     "noEmit": true,
     "resolveJsonModule": true,
