@@ -1,3 +1,4 @@
+export { BirthDateInput } from './common/BirthDateInput';
 export { Button, buttonVariants, type ButtonSize, type ButtonVariant } from './common/Button';
 export {
   Carousel,
