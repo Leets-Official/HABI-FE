@@ -17,9 +17,9 @@ reviews:
   auto_review:
     enabled: true
     drafts: false
+    # main으로 가는 PR은 develop에서 이미 리뷰한 변경이라 제외한다.
     base_branches:
       - '^develop$'
-      - '^main$'
 
   path_filters:
     - '!public/mockServiceWorker.js'
