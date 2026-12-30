@@ -66,41 +66,22 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
-          SHA: ${{ github.event.pull_request.head.sha }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          RESULT: ${{ needs.check.result }}
           FORMAT: ${{ needs.check.outputs.format }}
           LINT: ${{ needs.check.outputs.lint }}
           TYPECHECK: ${{ needs.check.outputs.typecheck }}
           TEST: ${{ needs.check.outputs.test }}
           BUILD: ${{ needs.check.outputs.build }}
         run: |
-          label() {
-            case "$1" in
-              success) echo "✅ 통과" ;;
-              failure) echo "❌ 실패" ;;
-              *) echo "➖ 실행 안 됨" ;;
-            esac
-          }
-
-          marker="<!-- ci-result -->"
-          title="## ❌ CI 실패"
-          if [[ "$RESULT" == "success" ]]; then
-            title="## ✅ CI 통과"
-          fi
-
-          body="$marker
-          $title
+          body="<!-- ci-result -->
+          ## 🚦 CI 검증 결과
 
           | 항목 | 결과 |
           | --- | --- |
-          | 포맷 | $(label "$FORMAT") |
-          | 린트 | $(label "$LINT") |
-          | 타입 | $(label "$TYPECHECK") |
-          | 테스트 | $(label "$TEST") |
-          | 빌드 | $(label "$BUILD") |
-
-          커밋 ${SHA:0:7} · [자세히 보기]($RUN_URL)"
+          | 🧠 TypeScript 타입 체크 | ${TYPECHECK:-skipped} |
+          | 🧹 ESLint 검사 | ${LINT:-skipped} |
+          | 🎨 Prettier 검사 | ${FORMAT:-skipped} |
+          | 🧪 테스트 | ${TEST:-skipped} |
+          | 🏗️ Build 검증 | ${BUILD:-skipped} |"
 
           # 커밋할 때마다 댓글이 쌓이지 않도록 이미 쓴 댓글이 있으면 고친다.
           ids=$(gh api --paginate "repos/$REPO/issues/$PR/comments" \
