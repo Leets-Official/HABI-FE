@@ -19,8 +19,9 @@ interface BirthDateInputProps {
 export function BirthDateInput({ value, onChange }: BirthDateInputProps) {
   const id = useId();
 
-  function handleChange(name: DateField, input: string) {
-    onChange({ ...value, [name]: input.replace(/\D/g, '') });
+  function handleChange(name: DateField, input: string, length: number) {
+    const digits = input.replace(/\D/g, '').slice(0, length);
+    onChange({ ...value, [name]: digits });
   }
 
   return (
@@ -33,9 +34,8 @@ export function BirthDateInput({ value, onChange }: BirthDateInputProps) {
             type="text"
             inputMode="numeric"
             size={Math.max(1, value[name].length)}
-            maxLength={length}
             value={value[name]}
-            onChange={(event) => handleChange(name, event.currentTarget.value)}
+            onChange={(event) => handleChange(name, event.currentTarget.value, length)}
             className={cn(
               '[field-sizing:content] min-w-[1ch] type-display-32 text-foreground',
               name === 'day' && 'text-picture-point',

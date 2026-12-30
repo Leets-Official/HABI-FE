@@ -18,6 +18,15 @@ it('연도는 숫자 네 자리까지만 입력된다', async () => {
   expect(year).toHaveValue('1234');
 });
 
+it('연도에 문자와 숫자를 붙여 넣으면 숫자만 앞에서 네 자리까지 남는다', async () => {
+  const user = userEvent.setup();
+  render(<DateForm />);
+  const year = screen.getByRole('textbox', { name: '년' });
+  await user.click(year);
+  await user.paste('a2000');
+  expect(year).toHaveValue('2000');
+});
+
 it('월을 고쳐도 일에 입력한 숫자가 유지된다', async () => {
   const user = userEvent.setup();
   render(<DateForm />);
