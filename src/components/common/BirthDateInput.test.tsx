@@ -1,0 +1,28 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
+import { expect, it } from 'vitest';
+
+import { BirthDateInput } from './BirthDateInput';
+
+function DateForm() {
+  const [value, setValue] = useState({ year: '', month: '', day: '' });
+  return <BirthDateInput value={value} onChange={setValue} />;
+}
+
+it('연도는 숫자 네 자리까지만 입력된다', async () => {
+  const user = userEvent.setup();
+  render(<DateForm />);
+  const year = screen.getByRole('textbox', { name: '년' });
+  await user.type(year, 'a12345');
+  expect(year).toHaveValue('1234');
+});
+
+it('월을 고쳐도 일에 입력한 숫자가 유지된다', async () => {
+  const user = userEvent.setup();
+  render(<DateForm />);
+  const day = screen.getByRole('textbox', { name: '일' });
+  await user.type(day, '123');
+  await user.type(screen.getByRole('textbox', { name: '월' }), '9');
+  expect(day).toHaveValue('12');
+});
