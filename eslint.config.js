@@ -27,7 +27,7 @@ const featureImportPatterns = [
     message: 'features에서는 routes나 layouts를 import할 수 없습니다.',
   },
   {
-    group: ['~/features/*', '!~/features/birth-input', '!~/features/birth-input/**'],
+    group: ['~/features/*'],
     message:
       '다른 기능을 직접 import하지 마세요. 같은 기능 내부는 상대 경로로, 도메인에 속하지 않는 코드는 공통 폴더(components, hooks, api, stores, constants, lib)로 옮겨서 사용하세요.',
   },
@@ -97,7 +97,7 @@ export default defineConfig(
     },
   },
   {
-    // features 간 직접 참조와 역방향(routes, layouts) 참조를 막는다. (birth-input 공용 기능 제외)
+    // features 간 직접 참조와 역방향(routes, layouts) 참조를 막는다.
     files: ['src/features/**'],
     rules: {
       'no-restricted-imports': ['error', { patterns: featureImportPatterns }],

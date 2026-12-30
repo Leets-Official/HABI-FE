@@ -37,7 +37,8 @@ src/
 
 `routes, layouts → features → 공통` 방향으로만 불러옵니다. ESLint가 검사합니다.
 
-- 기능끼리는 서로 불러오지 않습니다. 처음부터 함께 쓰는 `birth-input`만 예외입니다.
+- 기능끼리는 서로 불러오지 않습니다.
+- `BirthDateInput`처럼 여러 화면에서 함께 쓰는 입력 컴포넌트는 `src/components/common`에 두고, 화면에서는 `~/components`에서 불러옵니다.
 - 다른 폴더는 `~/`(= `src/`)로, 같은 기능 안에서는 `./schema`처럼 상대 경로로 불러옵니다.
 
 ## 3. 기능 폴더
