@@ -19,7 +19,7 @@ const commonImportPatterns = [
 
 const featureImportPatterns = [
   {
-    regex: '^~/api/(instance|[^/]+/api)(\\.ts)?$',
+    regex: '^(~/|(\\.\\.?/)+)api/(instance|[^/]+/api)(\\.ts)?$',
     message: '요청 함수를 직접 부르지 말고 같은 도메인의 query.ts에 있는 훅을 사용하세요.',
   },
   {

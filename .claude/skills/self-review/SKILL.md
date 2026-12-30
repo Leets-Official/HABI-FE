@@ -6,7 +6,7 @@ argument-hint: '[파일 또는 비교할 브랜치(선택)]'
 
 코드를 고치지 않고 이번 변경이 만든 문제만 보고합니다. 대상: $ARGUMENTS
 
-1. **범위 확인**: 인자가 없으면 `git status --short`, `git diff`, `git diff --staged`와 새 파일을 봅니다. 브랜치면 `git diff {브랜치}...HEAD`, 파일이면 그 파일을 봅니다.
+1. **범위 확인**: 인자가 없으면 `git status --short`, `git diff`, `git diff --staged`와 새 파일을 봅니다. PR을 준비하는 중이거나 커밋하지 않은 변경이 없으면 `git diff origin/{base}...HEAD`를 봅니다. base는 `develop`이고, `hotfix/*`와 `develop` 브랜치면 `main`입니다. 인자가 브랜치면 `git diff {브랜치}...HEAD`, 파일이면 그 파일을 봅니다.
 2. **규칙 읽기**: `CLAUDE.md`의 표에서 변경에 맞는 규칙만 읽고, `.claude/rules/conventions.md`의 코드 리뷰 체크리스트를 확인합니다.
 3. **기계 검사**: `pnpm lint`와 `pnpm typecheck` 결과를 확인합니다.
 4. **직접 검토**: 개인정보와 SSR → 사용자 흐름과 런타임 오류 → 구조와 상태 → 접근성 → 테스트 순으로 봅니다.

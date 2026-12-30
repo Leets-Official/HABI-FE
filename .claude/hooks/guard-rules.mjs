@@ -10,23 +10,32 @@ try {
 }
 
 const input = payload.tool_input ?? {};
-const filePath = input.file_path ?? '';
+// Windows에서는 경로가 역슬래시로 들어온다.
+const filePath = (input.file_path ?? '').replaceAll('\\', '/');
 const content = input.new_string ?? input.content ?? '';
 const command = input.command ?? '';
 
-// heredoc 본문과 따옴표 안의 글자는 명령이 아니므로 빼고, 역슬래시로 나눈 줄은 잇는다.
+// heredoc 본문과 따옴표 안의 문장은 명령이 아니므로 빼고, 역슬래시로 나눈 줄은 잇는다.
+// "--no-verify"처럼 한 단어면 따옴표가 없을 때와 똑같이 실행되므로 남긴다.
+// 실수를 막는 용도라 "$(npm -v)" 같은 명령 치환까지 해석하지는 않는다.
 const shell = command
   .replace(/<<-?[ \t]*(['"]?)(\w+)\1([^\n]*)\n(?:[^\n]*\n)*?[ \t]*\2(?![^\s)])/g, '$3')
   .replace(/\\\n/g, ' ')
-  .replace(/'[^']*'/g, "''")
-  .replace(/"(?:[^"\\]|\\.)*"/g, '""');
+  .replace(/'([^']*)'|"((?:[^"\\]|\\.)*)"/g, (_, single, double) => {
+    const text = single ?? double;
+    return /^[\w./:=-]+$/.test(text) ? text : "''";
+  });
 
 function block(message) {
   process.stderr.write(`${message}\n`);
   process.exit(2);
 }
 
-if (/(^|[;&|(])\s*(sudo\s+)?(\w+=\S*\s+)*(npm|yarn|npx|bunx?)(\s|$)/m.test(shell)) {
+if (
+  /(^|[;&|(])\s*((sudo|env|time|command|exec|if|then|else|do|while|!|\{|\w+=\S*)\s+)*(npm|yarn|npx|bunx?)(\s|$)/m.test(
+    shell,
+  )
+) {
   block('이 프로젝트는 pnpm만 씁니다. (pnpm, pnpm exec, pnpm dlx)');
 }
 
