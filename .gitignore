@@ -32,3 +32,4 @@ test-results/
 # AI 도구가 만드는 로컬 파일
 .omc/
 .serena/
+.claude/settings.local.json
