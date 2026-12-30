@@ -14,4 +14,5 @@ export {
 } from "./Carousel";
 export { IconButton, type IconButtonIcon } from "./IconButton";
 export { KakaoButton } from "./KakaoButton";
+export { Spinner } from "./Spinner";
 export { TextButton } from "./TextButton";

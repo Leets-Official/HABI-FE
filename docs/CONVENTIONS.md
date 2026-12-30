@@ -138,11 +138,14 @@ git mv src/components/dialog.tsx src/components/Dialog.tsx
 | 주 버튼 (56)      | `<Button size="lg" className="w-full">`                |
 | 주 버튼 아래 (56) | `<Button variant="secondary" size="lg" className="w-full">` |
 | 카드, 모달 안 (48) | `<Button variant="secondary">`                         |
+| 강조하지 않는 버튼 (48) | `<Button variant="neutral">` |
+| 배경 없는 버튼 (48) | `<Button variant="ghost">` |
 | 아이콘 버튼 (48)  | `<IconButton icon="close" aria-label="닫기">` |
 | 카카오 로그인 (56) | `<KakaoButton className="w-full" isLoading={isPending}>` |
 | 주 버튼 아래 글자 버튼 (48) | `<TextButton className="w-full" isLoading={isPending}>` |
 
 - 주 버튼은 한 화면에 하나만 두고 너비를 꽉 채웁니다.
+- 요청을 보내는 동안에는 `isLoading`을 넣습니다. 다시 눌리지 않고 버튼 안에서만 로딩이 돕니다.
 - 누를 수 없는 버튼은 `disabled`로 두고, 이유를 문구로 알립니다.
 - `KakaoButton`은 카카오 공식 규격을 따르므로 색과 모서리(12)를 바꾸지 않습니다.
 
