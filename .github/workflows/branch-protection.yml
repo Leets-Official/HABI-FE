@@ -1,0 +1,28 @@
+name: Branch Protection
+
+on:
+  pull_request:
+    branches: [main]
+    # edited: PR 대상 브랜치를 main으로 바꿨을 때도 검사한다.
+    types: [opened, reopened, synchronize, ready_for_review, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Source Branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: main은 develop과 hotfix 브랜치만 받는다
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          # 포크에도 develop 브랜치가 있을 수 있어 저장소까지 확인한다.
+          if [[ "$HEAD_REPO" == "$GITHUB_REPOSITORY" && ("$HEAD_REF" == "develop" || "$HEAD_REF" == hotfix/*) ]]; then
+            exit 0
+          fi
+          echo "::error::main에는 이 저장소의 develop이나 hotfix/* 브랜치만 병합할 수 있습니다. 현재 브랜치: $HEAD_REF"
+          exit 1

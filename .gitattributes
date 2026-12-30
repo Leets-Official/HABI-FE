@@ -1,0 +1,2 @@
+# Windows에서도 줄바꿈을 LF로 받는다. (Prettier 검사와 husky 훅이 CRLF면 실패)
+* text=auto eol=lf

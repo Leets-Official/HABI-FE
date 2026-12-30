@@ -7,7 +7,7 @@ const HEIGHT = 1920;
  * 카카오톡 인앱에서 동작하지 않으면 이 파일의 구현만 바꾼다.
  */
 export async function captureImage(node: HTMLElement): Promise<Blob> {
-  const { toBlob } = await import("html-to-image");
+  const { toBlob } = await import('html-to-image');
   const blob = await toBlob(node, {
     canvasWidth: WIDTH,
     canvasHeight: HEIGHT,
@@ -16,7 +16,7 @@ export async function captureImage(node: HTMLElement): Promise<Blob> {
   });
 
   if (!blob) {
-    throw new Error("이미지를 만들지 못했습니다.");
+    throw new Error('이미지를 만들지 못했습니다.');
   }
   return blob;
 }

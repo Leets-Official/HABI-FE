@@ -16,6 +16,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      format: ${{ steps.format.outcome }}
+      lint: ${{ steps.lint.outcome }}
+      typecheck: ${{ steps.typecheck.outcome }}
+      test: ${{ steps.test.outcome }}
+      build: ${{ steps.build.outcome }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -27,8 +33,62 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+        id: install
+      # 하나가 실패해도 나머지 결과까지 한 번에 알 수 있게 모두 실행한다.
       - run: pnpm format:check
+        id: format
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       - run: pnpm lint
+        id: lint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       - run: pnpm typecheck
+        id: typecheck
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       - run: pnpm test
+        id: test
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       - run: pnpm build
+        id: build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+
+  # PR 코드를 실행하는 check에는 쓰기 권한을 주지 않으려고 작업을 나눈다.
+  comment:
+    needs: check
+    # 포크에서 온 PR은 댓글을 쓸 권한이 없어 건너뛴다.
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: CI 결과 댓글 작성
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          FORMAT: ${{ needs.check.outputs.format }}
+          LINT: ${{ needs.check.outputs.lint }}
+          TYPECHECK: ${{ needs.check.outputs.typecheck }}
+          TEST: ${{ needs.check.outputs.test }}
+          BUILD: ${{ needs.check.outputs.build }}
+        run: |
+          body="<!-- ci-result -->
+          ## 🚦 CI 검증 결과
+
+          | 항목 | 결과 |
+          | --- | --- |
+          | 🧠 TypeScript 타입 체크 | ${TYPECHECK:-skipped} |
+          | 🧹 ESLint 검사 | ${LINT:-skipped} |
+          | 🎨 Prettier 검사 | ${FORMAT:-skipped} |
+          | 🧪 테스트 | ${TEST:-skipped} |
+          | 🏗️ Build 검증 | ${BUILD:-skipped} |"
+
+          # 커밋할 때마다 댓글이 쌓이지 않도록 이미 쓴 댓글이 있으면 고친다.
+          ids=$(gh api --paginate "repos/$REPO/issues/$PR/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- ci-result -->"))) | .id')
+          id=${ids%%$'\n'*}
+          if [[ -n "$id" ]]; then
+            gh api --silent --method PATCH "repos/$REPO/issues/comments/$id" -f body="$body"
+          else
+            gh api --silent "repos/$REPO/issues/$PR/comments" -f body="$body"
+          fi
