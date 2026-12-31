@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { type ClipboardEvent, useId } from 'react';
 
 import { cn } from '~/lib/utils';
 
@@ -9,7 +9,7 @@ const DATE_FIELDS = [
 ] as const;
 
 type DateField = (typeof DATE_FIELDS)[number]['name'];
-type BirthDate = Record<DateField, string>;
+export type BirthDate = Record<DateField, string>;
 
 interface BirthDateInputProps {
   value: BirthDate;
@@ -19,9 +19,25 @@ interface BirthDateInputProps {
 export function BirthDateInput({ value, onChange }: BirthDateInputProps) {
   const id = useId();
 
-  function handleChange(name: DateField, input: string, length: number) {
-    const digits = input.replace(/\D/g, '').slice(0, length);
+  function handleChange(name: DateField, input: string) {
+    const digits = input.replace(/\D/g, '');
     onChange({ ...value, [name]: digits });
+  }
+
+  function handlePaste(name: DateField, event: ClipboardEvent<HTMLInputElement>) {
+    event.preventDefault();
+    const input = event.currentTarget;
+    const { selectionStart, selectionEnd } = input;
+    if (selectionStart === null || selectionEnd === null) return;
+
+    const available = input.maxLength - input.value.length + (selectionEnd - selectionStart);
+    if (available <= 0) return;
+
+    const digits = event.clipboardData.getData('text/plain').replace(/\D/g, '').slice(0, available);
+    if (!digits) return;
+
+    input.setRangeText(digits, selectionStart, selectionEnd, 'end');
+    onChange({ ...value, [name]: input.value });
   }
 
   return (
@@ -35,7 +51,9 @@ export function BirthDateInput({ value, onChange }: BirthDateInputProps) {
             inputMode="numeric"
             size={Math.max(1, value[name].length)}
             value={value[name]}
-            onChange={(event) => handleChange(name, event.currentTarget.value, length)}
+            maxLength={length}
+            onChange={(event) => handleChange(name, event.currentTarget.value)}
+            onPaste={(event) => handlePaste(name, event)}
             className={cn(
               '[field-sizing:content] min-w-[1ch] type-display-32 text-foreground',
               name === 'day' && 'text-picture-point',
