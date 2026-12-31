@@ -41,10 +41,10 @@ export function BirthDateInput({ value, onChange }: BirthDateInputProps) {
   }
 
   return (
-    <fieldset className="flex w-32 flex-col gap-6">
+    <fieldset className="flex w-32 flex-col gap-4">
       <legend className="sr-only">생년월일</legend>
       {DATE_FIELDS.map(({ name, label, length }) => (
-        <label key={name} htmlFor={`${id}-${name}`} className="flex items-end gap-2">
+        <label key={name} htmlFor={`${id}-${name}`} className="flex min-h-12 items-end gap-2">
           <input
             id={`${id}-${name}`}
             type="text"
