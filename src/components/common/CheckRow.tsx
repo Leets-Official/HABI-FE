@@ -19,7 +19,7 @@ export function CheckRow({ children, className, ...props }: CheckRowProps) {
       <input {...props} type="checkbox" className="peer sr-only" />
       <span
         aria-hidden="true"
-        className="relative flex size-6 shrink-0 items-center justify-center rounded-sm bg-check-unchecked text-primary-foreground peer-checked:bg-primary peer-focus-visible:ring-3 peer-focus-visible:ring-ring/50 [&_svg]:invisible peer-checked:[&_svg]:visible"
+        className="relative flex size-6 shrink-0 items-center justify-center rounded-sm bg-check-unchecked text-primary-foreground peer-not-checked:inset-ring peer-not-checked:inset-ring-muted-foreground peer-checked:bg-primary peer-focus-visible:ring-3 peer-focus-visible:ring-ring/50 [&_svg]:invisible peer-checked:[&_svg]:visible"
       >
         <Check className="size-6" />
       </span>
