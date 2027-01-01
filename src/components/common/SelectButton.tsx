@@ -1,25 +1,19 @@
 import { Check } from 'lucide-react';
+import type { ComponentProps } from 'react';
 
 import { Button } from './Button';
 
-interface SelectButtonProps {
+interface SelectButtonProps extends Omit<
+  ComponentProps<typeof Button>,
+  'children' | 'type' | 'variant' | 'aria-pressed'
+> {
   children: string;
   isSelected: boolean;
-  onClick: () => void;
-  disabled?: boolean;
-  className?: string;
 }
 
-export function SelectButton({ children, isSelected, onClick, disabled, className }: SelectButtonProps) {
+export function SelectButton({ children, isSelected, ...props }: SelectButtonProps) {
   return (
-    <Button
-      type="button"
-      variant={isSelected ? 'secondary' : 'neutral'}
-      aria-pressed={isSelected}
-      onClick={onClick}
-      disabled={disabled}
-      className={className}
-    >
+    <Button {...props} type="button" variant={isSelected ? 'secondary' : 'neutral'} aria-pressed={isSelected}>
       {isSelected && <Check aria-hidden="true" />}
       {children}
     </Button>
