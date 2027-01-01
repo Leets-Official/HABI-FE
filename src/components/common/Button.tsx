@@ -19,7 +19,7 @@ const TOUCH_AREA_32_CLASS = 'after:absolute after:-inset-[9px]';
 // 로딩 중에는 눌린 색이 나오지 않도록 not-data-disabled를 붙인다.
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
   default: `bg-primary text-primary-foreground not-data-disabled:active:bg-primary-pressed ${FILLED_DISABLED_CLASS}`,
-  secondary: `bg-secondary text-secondary-foreground not-data-disabled:active:bg-secondary-pressed ${FILLED_DISABLED_CLASS}`,
+  secondary: `bg-secondary text-secondary-foreground not-data-disabled:active:bg-secondary-pressed not-data-disabled:active:text-secondary-pressed-foreground ${FILLED_DISABLED_CLASS}`,
   neutral: `bg-surface text-foreground not-data-disabled:active:bg-pressed ${FILLED_DISABLED_CLASS}`,
   ghost: `text-muted-foreground not-data-disabled:active:bg-surface aria-expanded:bg-surface ${PLAIN_DISABLED_CLASS}`,
   outline: `border border-border bg-background hover:bg-muted not-data-disabled:active:bg-accent aria-expanded:bg-muted ${PLAIN_DISABLED_CLASS}`,
