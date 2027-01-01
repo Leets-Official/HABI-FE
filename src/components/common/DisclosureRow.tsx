@@ -16,7 +16,7 @@ export function DisclosureRow({ children, isExpanded, className, ...props }: Dis
       type="button"
       aria-expanded={isExpanded}
       className={cn(
-        'relative flex min-h-12 w-full items-center gap-2 text-left type-label-14 text-foreground outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50',
+        'relative flex min-h-12 w-full items-center gap-2 text-left type-label-14 text-foreground outline-none select-none focus-visible:before:ring-3 focus-visible:before:ring-ring/50',
         'before:absolute before:-inset-x-2 before:inset-y-0 before:rounded-sm not-data-disabled:active:before:bg-surface',
         className,
       )}
