@@ -90,6 +90,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-pressed: var(--pressed);
   --color-disabled: var(--disabled);
+  --color-check-unchecked: var(--check-unchecked);
   --color-disabled-foreground: var(--disabled-foreground);
   --color-picture-title: var(--picture-title);
   --color-picture-point: var(--picture-point);
@@ -135,6 +136,7 @@
   --secondary: var(--color-violet-100); /* fill/secondary */
   --secondary-pressed: var(--color-violet-200); /* fill/secondary-pressed */
   --disabled: var(--color-gray-200); /* fill/disabled */
+  --check-unchecked: var(--color-gray-300); /* CheckRow 미선택 배경 */
 
   --foreground: var(--color-gray-900); /* text/primary */
   --muted-foreground: var(--color-gray-600); /* text/secondary */
