@@ -88,6 +88,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-pressed: var(--pressed);
+  --color-skeleton: var(--skeleton);
   --color-disabled: var(--disabled);
   --color-disabled-foreground: var(--disabled-foreground);
   --color-picture-title: var(--picture-title);
@@ -165,6 +166,7 @@
 
   /* 아이콘 버튼과 회색 버튼을 누르는 동안의 배경. 피그마는 용도별 이름 없이 gray/100을 쓴다. */
   --pressed: var(--color-gray-100);
+  --skeleton: var(--color-gray-100); /* Skeleton 바탕 */
 
   /* 카카오 공식 규격 */
   --kakao: var(--color-kakao-yellow);
