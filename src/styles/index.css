@@ -83,6 +83,7 @@
   --color-secondary: var(--secondary);
   --color-secondary-pressed: var(--secondary-pressed);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-pressed-foreground: var(--secondary-pressed-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
@@ -90,6 +91,7 @@
   --color-pressed: var(--pressed);
   --color-skeleton: var(--skeleton);
   --color-disabled: var(--disabled);
+  --color-check-unchecked: var(--check-unchecked);
   --color-disabled-foreground: var(--disabled-foreground);
   --color-picture-title: var(--picture-title);
   --color-picture-point: var(--picture-point);
@@ -135,6 +137,7 @@
   --secondary: var(--color-violet-100); /* fill/secondary */
   --secondary-pressed: var(--color-violet-200); /* fill/secondary-pressed */
   --disabled: var(--color-gray-200); /* fill/disabled */
+  --check-unchecked: var(--color-gray-300); /* CheckRow 미선택 배경 */
 
   --foreground: var(--color-gray-900); /* text/primary */
   --muted-foreground: var(--color-gray-600); /* text/secondary */
@@ -161,6 +164,7 @@
   --popover: var(--color-gray-0);
   --popover-foreground: var(--color-gray-900);
   --secondary-foreground: var(--color-violet-700);
+  --secondary-pressed-foreground: var(--color-violet-800);
   --muted: var(--color-gray-50);
   --accent-foreground: var(--color-violet-700);
 
