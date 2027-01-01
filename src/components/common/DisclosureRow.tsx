@@ -3,8 +3,9 @@ import { ChevronDown } from 'lucide-react';
 
 import { cn } from '~/lib/utils';
 
-interface DisclosureRowProps extends Omit<ButtonPrimitive.Props, 'type' | 'aria-expanded' | 'children'> {
+interface DisclosureRowProps extends Omit<ButtonPrimitive.Props, 'type' | 'aria-expanded' | 'children' | 'className'> {
   children: string;
+  className?: string;
   isExpanded: boolean;
 }
 

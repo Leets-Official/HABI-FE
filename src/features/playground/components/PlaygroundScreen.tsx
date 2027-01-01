@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
 import { BirthDateInput, Button, CheckRow, DisclosureRow } from '~/components';
 
@@ -9,6 +9,7 @@ const EXAMPLE = { year: '2000', month: '5', day: '18' };
 export function PlaygroundScreen() {
   const [date, setDate] = useState(EXAMPLE);
   const [isExpanded, setIsExpanded] = useState(false);
+  const detailsId = useId();
 
   return (
     <main className="min-h-dvh bg-surface px-6 py-6">
@@ -30,10 +31,17 @@ export function PlaygroundScreen() {
       <SelectButtonDemo />
       <section className="mx-auto mt-6 max-w-[468px] rounded-lg bg-background p-4">
         <h2 className="type-title-20">DisclosureRow</h2>
-        <p className="mt-2 mb-6 type-body-14 text-muted-foreground">선택 정보를 접고 펴는 줄입니다.</p>
-        <DisclosureRow isExpanded={isExpanded} onClick={() => setIsExpanded((previous) => !previous)}>
+        <DisclosureRow
+          className="mt-2"
+          isExpanded={isExpanded}
+          aria-controls={detailsId}
+          onClick={() => setIsExpanded((previous) => !previous)}
+        >
           태어난 시간, MBTI 추가
         </DisclosureRow>
+        <p id={detailsId} hidden={!isExpanded} className="mt-2 type-body-14 text-muted-foreground">
+          선택 정보를 접고 펴는 줄입니다.
+        </p>
       </section>
       <section className="mx-auto mt-6 max-w-[468px] rounded-lg bg-background p-4">
         <h2 className="type-title-20">CheckRow</h2>
