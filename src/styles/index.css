@@ -89,6 +89,8 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-pressed: var(--pressed);
+  --color-badge: var(--badge);
+  --color-knot: var(--knot);
   --color-disabled: var(--disabled);
   --color-check-unchecked: var(--check-unchecked);
   --color-disabled-foreground: var(--disabled-foreground);
@@ -118,6 +120,9 @@
   --radius-4xl: var(--radius);
   /* 카카오 공식 규격 12. 카카오 버튼에만 쓴다. */
   --radius-kakao: 0.75rem;
+
+  /* TabBar 그림자 */
+  --shadow-tab-bar: 0 0 2px --alpha(var(--color-gray-900) / 12%), 0 4px 16px --alpha(var(--color-gray-900) / 8%);
 }
 
 /*
@@ -169,6 +174,8 @@
 
   /* 아이콘 버튼과 회색 버튼을 누르는 동안의 배경. 피그마는 용도별 이름 없이 gray/100을 쓴다. */
   --pressed: var(--color-gray-100);
+  --badge: var(--color-cream-50); /* Badge 배경 */
+  --knot: var(--color-violet-300); /* ThreadStep에서 아직 읽지 않은 매듭 */
 
   /* 카카오 공식 규격 */
   --kakao: var(--color-kakao-yellow);
@@ -258,4 +265,13 @@
   line-height: 1rem;
   font-weight: 400;
   letter-spacing: 0;
+}
+
+/* 그림: 점수와 진행을 보여 주는 토마토색 실과 매듭 */
+@utility thread {
+  background: var(--picture-tomato) url('../assets/thread.svg') 1.6px 0 repeat-x;
+}
+
+@utility thread-knot {
+  background: var(--picture-tomato) url('../assets/thread-knot.svg') center / 100% 100% no-repeat;
 }
