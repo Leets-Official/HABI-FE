@@ -90,6 +90,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-pressed: var(--pressed);
   --color-badge: var(--badge);
+  --color-knot: var(--knot);
   --color-disabled: var(--disabled);
   --color-check-unchecked: var(--check-unchecked);
   --color-disabled-foreground: var(--disabled-foreground);
@@ -171,6 +172,7 @@
   /* 아이콘 버튼과 회색 버튼을 누르는 동안의 배경. 피그마는 용도별 이름 없이 gray/100을 쓴다. */
   --pressed: var(--color-gray-100);
   --badge: var(--color-cream-50); /* Badge 배경 */
+  --knot: var(--color-violet-300); /* ThreadStep에서 아직 읽지 않은 매듭 */
 
   /* 카카오 공식 규격 */
   --kakao: var(--color-kakao-yellow);
