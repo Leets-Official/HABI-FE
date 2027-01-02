@@ -1,3 +1,7 @@
+import { InfoDisplayDemo } from './InfoDisplayDemo';
+
+import { ListRowsDemo } from './ListRowsDemo';
+
 import { useId, useState } from 'react';
 
 import { BirthDateInput, Button, CheckRow, DisclosureRow } from '~/components';
@@ -50,6 +54,8 @@ export function PlaygroundScreen() {
         </p>
         <CheckRow>모두 동의해요</CheckRow>
       </section>
+      <InfoDisplayDemo />
+      <ListRowsDemo />
     </main>
   );
 }
