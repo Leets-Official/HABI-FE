@@ -120,6 +120,9 @@
   --radius-4xl: var(--radius);
   /* 카카오 공식 규격 12. 카카오 버튼에만 쓴다. */
   --radius-kakao: 0.75rem;
+
+  /* TabBar 그림자 */
+  --shadow-tab-bar: 0 0 2px --alpha(var(--color-gray-900) / 12%), 0 4px 16px --alpha(var(--color-gray-900) / 8%);
 }
 
 /*

@@ -1,3 +1,5 @@
+import { NavigationDemo } from './NavigationDemo';
+
 import { InfoDisplayDemo } from './InfoDisplayDemo';
 
 import { ListRowsDemo } from './ListRowsDemo';
@@ -56,6 +58,7 @@ export function PlaygroundScreen() {
       </section>
       <InfoDisplayDemo />
       <ListRowsDemo />
+      <NavigationDemo />
     </main>
   );
 }
