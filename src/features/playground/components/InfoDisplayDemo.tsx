@@ -1,4 +1,4 @@
-import { Badge, Bubble, MessageRow } from '~/components';
+import { Badge, BarRow, Bubble, MessageRow, ProgressBar } from '~/components';
 
 export function InfoDisplayDemo() {
   return (
@@ -27,6 +27,20 @@ export function InfoDisplayDemo() {
           <MessageRow>ㅋㅋㅋㅋㅋ 콜</MessageRow>
           <MessageRow variant="sent">야 주말에 뭐 해? 나와</MessageRow>
         </div>
+      </section>
+      <section className="mx-auto mt-6 max-w-[468px] rounded-lg bg-background p-4">
+        <h2 className="type-title-20">ProgressBar</h2>
+        <p className="mt-2 mb-6 type-body-14 text-muted-foreground">점수를 실의 길이로 보여 줍니다.</p>
+        <div className="flex flex-col gap-6">
+          <ProgressBar value={10} aria-label="예시 점수" />
+          <ProgressBar value={50} aria-label="예시 점수" />
+          <ProgressBar value={100} aria-label="예시 점수" />
+        </div>
+      </section>
+      <section className="mx-auto mt-6 max-w-[468px] rounded-lg bg-background p-4">
+        <h2 className="type-title-20">BarRow</h2>
+        <p className="mt-2 mb-6 type-body-14 text-muted-foreground">이름, 실, 숫자로 된 점수 한 줄입니다.</p>
+        <BarRow label="갈등 조율" value={72} />
       </section>
     </>
   );

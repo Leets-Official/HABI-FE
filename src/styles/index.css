@@ -261,3 +261,12 @@
   font-weight: 400;
   letter-spacing: 0;
 }
+
+/* 그림: 점수와 진행을 보여 주는 토마토색 실과 매듭 */
+@utility thread {
+  background: var(--picture-tomato) url('../assets/thread.svg') 1.6px 0 repeat-x;
+}
+
+@utility thread-knot {
+  background: var(--picture-tomato) url('../assets/thread-knot.svg') center / 100% 100% no-repeat;
+}
