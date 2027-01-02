@@ -1,3 +1,4 @@
+export { Badge } from './common/Badge';
 export { BirthDateInput, type BirthDate } from './common/BirthDateInput';
 export { Button, buttonVariants, type ButtonSize, type ButtonVariant } from './common/Button';
 export {
